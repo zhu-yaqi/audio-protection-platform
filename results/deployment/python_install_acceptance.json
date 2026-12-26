@@ -1,0 +1,53 @@
+{
+  "status": "PASS_WITH_NETWORK_LIMITATION",
+  "scope": "Fresh user-space directory and new UV/XDG caches under same Unix account; not a new Unix user",
+  "host_clock_started_at": "2026-12-25T17:34:36.418112+08:00",
+  "clock_note": "Host clock recorded 2026-12-25 while session date is 2026-12-20; timestamps are retained, not used as an externally verified date",
+  "attempts": [
+    {
+      "network": "inherited proxy environment",
+      "status": "INCOMPLETE_STALLED_TERMINATED",
+      "elapsed_seconds": 1777,
+      "exit_code": 143
+    },
+    {
+      "network": "proxy variables unset only for allowlisted subprocess; HOME unchanged",
+      "status": "PASS",
+      "wrapper_exit_code": 0,
+      "elapsed_seconds": 9.592,
+      "including_probes_seconds": 10.142,
+      "uv_version": "uv 0.13.7 (x86_64-unknown-linux-gnu)",
+      "http_timeout_seconds": 120,
+      "http_retries": 2,
+      "total_deadline_seconds": 600,
+      "fresh_pythons": true,
+      "fresh_cache": true,
+      "version_probes": [
+        {
+          "expected": "3.11.9",
+          "passed": true,
+          "outside_temp": true
+        },
+        {
+          "expected": "3.10.22",
+          "passed": true,
+          "outside_temp": true
+        }
+      ]
+    }
+  ],
+  "tested_script_sha256": "0de6e6e3143d4a7d76a59c276828019cffa915d25abb247eb43c08c77139be7c",
+  "latest_script_sha256": "9fc1e6080ee2c93869de0005cc390043112db739d144666c364e0fd2b95e7c3e",
+  "latest_discovery": {
+    "status": "PASS",
+    "elapsed_seconds": 0.358,
+    "only_difference": "find_exact now excludes */.temp/*"
+  },
+  "system_python_changed": false,
+  "uv_upgraded": false,
+  "offline_python_bundle": "not created or validated",
+  "limits": [
+    "Single direct-network success does not guarantee other proxies or networks",
+    "Fresh install used script before .temp guard addition; latest version discovery and synthetic incomplete-download guard separately tested"
+  ]
+}

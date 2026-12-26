@@ -1,0 +1,104 @@
+{
+  "returncode": 0,
+  "stderr": "",
+  "result": {
+    "ok": true,
+    "issues": [],
+    "info": {
+      "per_sample_quality.csv": {
+        "rows": 1600,
+        "columns": [
+          "run_id",
+          "sample_id",
+          "dataset",
+          "seed",
+          "message_bits",
+          "snr_db",
+          "snr_status",
+          "snr_reason",
+          "pesq",
+          "pesq_status",
+          "pesq_reason",
+          "encode_seconds",
+          "device",
+          "config_hash",
+          "checkpoint_sha256",
+          "status",
+          "failure_reason"
+        ],
+        "duplicate_run_id_rows": 0,
+        "status_counts": {
+          "ok": 1600
+        },
+        "failure_rows": 0
+      },
+      "per_sample_robustness.csv": {
+        "rows": 20800,
+        "columns": [
+          "run_id",
+          "sample_id",
+          "dataset",
+          "seed",
+          "message_bits",
+          "decoded_bits",
+          "attack",
+          "attack_variant",
+          "attack_parameters",
+          "input_length",
+          "attacked_length_before_alignment",
+          "final_length",
+          "bit_errors",
+          "bit_count",
+          "ber_ratio",
+          "ber_percent",
+          "exact_match",
+          "snr_db",
+          "pesq",
+          "status",
+          "failure_reason",
+          "device",
+          "encode_seconds",
+          "attack_seconds",
+          "decode_seconds",
+          "config_hash",
+          "checkpoint_sha256"
+        ],
+        "duplicate_run_id_rows": 0,
+        "status_counts": {
+          "ok": 20800
+        },
+        "failure_rows": 0
+      },
+      "robustness_unique_samples": 1600,
+      "robustness_seeds": [
+        42
+      ],
+      "robustness_conditions": [
+        "AS",
+        "Clean",
+        "EA",
+        "LC",
+        "LP",
+        "MF",
+        "QTZ",
+        "RN",
+        "RS_down_8k",
+        "RS_up_32k",
+        "SS",
+        "TS_0p9",
+        "TS_1p1"
+      ],
+      "metadata_model_sha": "6619237d34f086bb6f36599b2c58559d9d79bc99e9752423f3c4e7b5513e0249",
+      "metadata_manifest_sha256": "9acb3b8c64b461bca09d6f17eb084677cd0429d9ac3e751f22272363e78f25c1",
+      "metadata_config_hash": "15a87be04bb749f35722a70534af09b6311f11a3e51f080e0250b2dbe228bb7c",
+      "metadata_seeds": [
+        42
+      ],
+      "failure_summary_exists": true,
+      "counts_expected": {
+        "quality_rows": 1600,
+        "robustness_rows": 20800
+      }
+    }
+  }
+}

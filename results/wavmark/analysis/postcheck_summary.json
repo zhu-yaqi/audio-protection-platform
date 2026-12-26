@@ -1,0 +1,22 @@
+{
+  "B_postcheck.json": {
+    "returncode": 0,
+    "ok": true,
+    "issues": [],
+    "invalid_metric_values": null
+  },
+  "A_postcheck.json": {
+    "returncode": 0,
+    "ok": true,
+    "issues": [],
+    "invalid_metric_values": null
+  },
+  "E03_postcheck.json": {
+    "returncode": 2,
+    "ok": false,
+    "issues": [
+      "incomplete, failed, duplicate, or invalid E03 results"
+    ],
+    "invalid_metric_values": 26
+  }
+}

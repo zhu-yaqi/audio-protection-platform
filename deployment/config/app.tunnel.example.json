@@ -1,0 +1,79 @@
+{
+  "apc": {
+    "root": "../APC",
+    "python": "../APC/.venv/bin/python",
+    "secret_key_file": ".runtime/keys/apc_demo.sk",
+    "public_key_file": ".runtime/keys/apc_demo.pk",
+    "threads": 2
+  },
+  "wavmark": {
+    "root": "../WavMark",
+    "python": "../WavMark/.venv/bin/python",
+    "threads": 2,
+    "detection_threshold": 0.8,
+    "models": {
+      "official": {
+        "display_name": "Official WavMark",
+        "description": "Official released 32-bit checkpoint (step 59000).",
+        "checkpoint": "../WavMark/checkpoints/step59000_snr39.99_pesq4.35_BERP_none0.30_mean1.81_std1.81.model.pkl",
+        "sha256": "7a3d873d115c2c644685fb4cf109bdb299718296b88c871d3cf1c8e4cbc13144",
+        "step": null
+      },
+      "wavmark_cv": {
+        "display_name": "WavMark-CV Final step 69350",
+        "description": "From-scratch Common Voice-only baseline, final formal checkpoint.",
+        "checkpoint": "../WavMark/checkpoints/wavmark_cv_step_069350.pt",
+        "sha256": "6619237d34f086bb6f36599b2c58559d9d79bc99e9752423f3c4e7b5513e0249",
+        "step": 69350
+      }
+    }
+  },
+  "runtime": {
+    "runtime_dir": ".runtime",
+    "accounts_file": ".runtime/accounts.json",
+    "session_secret_file": ".runtime/session_secret",
+    "cases_data_file": "config/cases_data.json"
+  },
+  "session": {
+    "cookie_name": "wcp_session",
+    "ttl_seconds": 28800,
+    "cookie_secure": false
+  },
+  "server": {
+    "host": "127.0.0.1",
+    "port": 8000,
+    "enable_docs": false
+  },
+  "limits": {
+    "max_upload_bytes": 20971520,
+    "apc_max_upload_bytes": 12582912,
+    "wavmark_max_upload_bytes": 20971520,
+    "apc_timeout_seconds": 30.0,
+    "wavmark_timeout_seconds": 180.0,
+    "apc_queue_timeout_seconds": 10.0,
+    "wavmark_queue_timeout_seconds": 20.0,
+    "apc_concurrency": 1,
+    "wavmark_concurrency": 1,
+    "apc_max_duration_seconds": 30.0,
+    "wavmark_max_duration_seconds": 30.0,
+    "artifact_ttl_seconds": 3600.0,
+    "workdir_ttl_seconds": 3600.0,
+    "cleanup_interval_seconds": 300.0,
+    "login_rate_limit": 8,
+    "login_rate_window_seconds": 60.0,
+    "api_rate_limit": 120,
+    "api_rate_window_seconds": 60.0,
+    "allowed_audio_extensions": [
+      ".wav",
+      ".flac",
+      ".mp3",
+      ".ogg",
+      ".aif",
+      ".aiff"
+    ]
+  },
+  "gateway": {
+    "python": ".venv/bin/python"
+  },
+  "deployment_mode": "tunnel"
+}

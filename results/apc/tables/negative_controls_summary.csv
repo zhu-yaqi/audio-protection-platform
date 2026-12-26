@@ -1,0 +1,20 @@
+source,config_id,control_type,aggregation,calls,accepted,rejected,execution_errors,far,far_evaluable,wilson_lo,wilson_hi,cp_lo,cp_hi,engineering_status,security_status,note
+Phase5A controls (5 configs),phase_frames8,wrong_key,api_call,15240,0,15240,0,0.0,0.0,0.0,0.00025200996578185383,0.0,0.00024202316528637965,PASS,PASS,future-level API calls; per-condition clip-level CI in CSV
+Phase5A controls (5 configs),phase_frames8,unsigned,api_call,1905,0,1905,0,0.0,0.0,0.0,0.0020125294838503095,0.0,0.0019345460099871904,PASS,PASS,"original unwatermarked clips, 1 call per clip"
+Phase5A controls (5 configs),tail_zero,wrong_key,api_call,15240,0,15240,0,0.0,0.0,0.0,0.00025200996578185383,0.0,0.00024202316528637965,PASS,PASS,future-level API calls; per-condition clip-level CI in CSV
+Phase5A controls (5 configs),tail_zero,unsigned,api_call,1905,0,1905,0,0.0,0.0,0.0,0.0020125294838503095,0.0,0.0019345460099871904,PASS,PASS,"original unwatermarked clips, 1 call per clip"
+Phase5A controls (5 configs),header_only,wrong_key,api_call,15240,0,15240,0,0.0,0.0,0.0,0.00025200996578185383,0.0,0.00024202316528637965,PASS,PASS,future-level API calls; per-condition clip-level CI in CSV
+Phase5A controls (5 configs),header_only,unsigned,api_call,1905,0,1905,0,0.0,0.0,0.0,0.0020125294838503095,0.0,0.0019345460099871904,PASS,PASS,"original unwatermarked clips, 1 call per clip"
+Phase5A controls (5 configs),erasure0,wrong_key,api_call,15240,0,15240,0,0.0,0.0,0.0,0.00025200996578185383,0.0,0.00024202316528637965,PASS,PASS,future-level API calls; per-condition clip-level CI in CSV
+Phase5A controls (5 configs),erasure0,unsigned,api_call,1905,0,1905,0,0.0,0.0,0.0,0.0020125294838503095,0.0,0.0019345460099871904,PASS,PASS,"original unwatermarked clips, 1 call per clip"
+Phase5A controls (5 configs),legacy_four,wrong_key,api_call,15240,0,15240,0,0.0,0.0,0.0,0.00025200996578185383,0.0,0.00024202316528637965,PASS,PASS,future-level API calls; per-condition clip-level CI in CSV
+Phase5A controls (5 configs),legacy_four,unsigned,api_call,1905,0,1905,0,0.0,0.0,0.0,0.0020125294838503095,0.0,0.0019345460099871904,PASS,PASS,"original unwatermarked clips, 1 call per clip"
+Phase5A controls (pooled descriptive),ALL_5_CONFIGS,wrong_key,api_call,76200,0,76200,0,0.0,0.0,0.0,5.041215664906846e-05,0.0,4.8409319754868854e-05,PASS,PASS,pooled calls correlated across attacks/configs; descriptive CI only
+Phase5A controls (pooled descriptive),ALL_5_CONFIGS,unsigned,api_call,9525,0,9525,0,0.0,0.0,0.0,0.00040315498580645944,0.0,0.0003872089474488139,PASS,PASS,"5 configs share the same 1,905 original clips; descriptive CI only"
+Phase4 PCM16 baseline,current,wrong_key,api_call,15240,0,15240,0,0.0,0.0,0.0,0.00025200996578185383,0.0,0.00024202316528637965,PASS,PASS,historical Phase 4 baseline controls
+Phase4 PCM16 baseline,current,unsigned,api_call,1905,0,1905,0,0.0,0.0,0.0,0.0020125294838503095,0.0,0.0019345460099871904,PASS,PASS,historical Phase 4 baseline controls
+Phase4B unquantized candidate,unquantized,wrong_key,api_call,15240,0,15240,0,0.0,0.0,0.0,0.00025200996578185383,0.0,0.00024202316528637965,PASS,PASS,reconstructed candidate unquantized protocol
+Phase4B unquantized candidate,unquantized,unsigned,api_call,1905,0,1905,0,0.0,0.0,0.0,0.0020125294838503095,0.0,0.0019345460099871904,PASS,PASS,reconstructed candidate unquantized protocol
+Phase4B unquantized candidate,unquantized,wrong_key,api_call,1905,0,1905,0,0.0,0.0,0.0,0.0020125294838503095,0.0,0.0019345460099871904,PASS,PASS,reconstructed candidate unquantized protocol
+Phase4B unquantized candidate,unquantized,unsigned,api_call,1905,0,1905,0,0.0,0.0,0.0,0.0020125294838503095,0.0,0.0019345460099871904,PASS,PASS,reconstructed candidate unquantized protocol
+Phase5B operating points,delta_0.9..0.5,wrong_key/unsigned,NOT_RUN,,,,,,,,,,,NOT_RUN,NOT_RUN,paper states no point accepted; per-point counts UNKNOWN; not executed locally

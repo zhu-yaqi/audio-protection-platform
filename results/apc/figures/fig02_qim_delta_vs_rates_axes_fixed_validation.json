@@ -1,0 +1,129 @@
+{
+  "scope": "plot-only repair using unchanged existing rates and Wilson intervals",
+  "source": "results/phase6/tables/table8_qim_operating_points.csv",
+  "source_sha256": "eccac2f45b335bdf4b42c9cd0d01598f19e8c5d4e7c2321b82ebf7c12f2931ed",
+  "sharey": false,
+  "png_dpi": 300,
+  "all_12_local_points_and_intervals_within_axes": true,
+  "all_12_paper_points_within_axes": true,
+  "rendered_marker_cap_and_interval_extents_inside_axes": true,
+  "y_tick_labels_visible_on_both_panels": true,
+  "panels": [
+    {
+      "attack": "mp3",
+      "ylim": [
+        0.985,
+        1.001
+      ],
+      "values": [
+        {
+          "delta": 1.0,
+          "rate": 0.9979002624671915,
+          "wilson_low": 0.9946132743344016,
+          "wilson_high": 0.9991831726835174,
+          "paper_rate": 0.997
+        },
+        {
+          "delta": 0.9,
+          "rate": 0.9963254593175853,
+          "wilson_low": 0.9924342397343796,
+          "wilson_high": 0.9982189396598665,
+          "paper_rate": 0.997
+        },
+        {
+          "delta": 0.8,
+          "rate": 0.9963254593175853,
+          "wilson_low": 0.9924342397343796,
+          "wilson_high": 0.9982189396598665,
+          "paper_rate": 0.996
+        },
+        {
+          "delta": 0.7,
+          "rate": 0.9958005249343832,
+          "wilson_low": 0.9917348613118877,
+          "wilson_high": 0.9978705622078008,
+          "paper_rate": 0.997
+        },
+        {
+          "delta": 0.6,
+          "rate": 0.9963254593175853,
+          "wilson_low": 0.9924342397343796,
+          "wilson_high": 0.9982189396598665,
+          "paper_rate": 0.995
+        },
+        {
+          "delta": 0.5,
+          "rate": 0.9926509186351706,
+          "wilson_low": 0.9877015949842416,
+          "wilson_high": 0.9956172932881011,
+          "paper_rate": 0.994
+        }
+      ]
+    },
+    {
+      "attack": "ogg",
+      "ylim": [
+        0.935,
+        0.995
+      ],
+      "values": [
+        {
+          "delta": 1.0,
+          "rate": 0.9811023622047244,
+          "wilson_low": 0.9739494054469414,
+          "wilson_high": 0.9863188535851332,
+          "paper_rate": 0.983
+        },
+        {
+          "delta": 0.9,
+          "rate": 0.9769028871391076,
+          "wilson_low": 0.9691364061571235,
+          "wilson_high": 0.98274980587849,
+          "paper_rate": 0.98
+        },
+        {
+          "delta": 0.8,
+          "rate": 0.9727034120734908,
+          "wilson_low": 0.9643804698913263,
+          "wilson_high": 0.9791236951478259,
+          "paper_rate": 0.975
+        },
+        {
+          "delta": 0.7,
+          "rate": 0.967979002624672,
+          "wilson_low": 0.959083144778256,
+          "wilson_high": 0.9749912173898778,
+          "paper_rate": 0.969
+        },
+        {
+          "delta": 0.6,
+          "rate": 0.9564304461942257,
+          "wilson_low": 0.9463081496320788,
+          "wilson_high": 0.9647155832957869,
+          "paper_rate": 0.96
+        },
+        {
+          "delta": 0.5,
+          "rate": 0.94750656167979,
+          "wilson_low": 0.9365605415336411,
+          "wilson_high": 0.9566513415267446,
+          "paper_rate": 0.951
+        }
+      ]
+    }
+  ],
+  "protected_inputs_unchanged": {
+    "results/phase6/tables/table8_qim_operating_points.csv": "eccac2f45b335bdf4b42c9cd0d01598f19e8c5d4e7c2321b82ebf7c12f2931ed",
+    "results/phase6/phase6_materials_manifest.json": "4dccd1f587927ab255afb3a87c26d3a31a13da1df7a2927803bca2b12d31bc17",
+    "scripts/phase6/make_course_materials.py": "e4b3cb35909e66b4a1711d5be24c80e4585ebd6199fad4be6ac04eebe6a72d36",
+    "results/phase6/figures/fig02_qim_delta_vs_rates.png": "6f52f97ad672a65da3de8af704806539edd426258c5211f12fe5173f1856dbe5",
+    "results/phase6/figures/fig02_qim_delta_vs_rates.svg": "bb59092e672d21b9f248f6c117d4234ab16583109541c3cd3ab51a599511e196",
+    "results/phase5b/operating_points/phase5b_operating_points_full/analysis/phase5b_qim_analysis.json": "db98d7c78b5aafea6717f6b86e45dda3d19d2a87f79bd338a7d49d1edca32a91",
+    "results/phase5b/operating_points/phase5b_operating_points_full/completion_check.json": "f74f28770da254963735351306a06f050bb26be64db71c0198e7aa0bf251e20e"
+  },
+  "outputs": {
+    "results/phase6/figures/fig02_qim_delta_vs_rates_axes_fixed.png": "a0751e145e55e11937910c38821e61cf1a1d545920a4169d22e1e7aef5ef9b07",
+    "results/phase6/figures/fig02_qim_delta_vs_rates_axes_fixed.svg": "f427fc764eee2f77769af352e04ca8a1173fcd1c68d2e0682c39dd65b2e6bc37"
+  },
+  "new_experiments": false
+}

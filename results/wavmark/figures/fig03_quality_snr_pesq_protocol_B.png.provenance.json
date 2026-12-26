@@ -1,0 +1,14 @@
+{
+  "scope": "Protocol B seed42; host-level SNR and PESQ",
+  "metric_definition": "finite valid values only; valid n shown on tick labels",
+  "figure": "figures/final/fig03_quality_snr_pesq_protocol_B.png",
+  "figure_sha256": "ffc5c090085ddc1638fff8ef697f8ccf9f66d5d48b799caf0968eb3a21992e7d",
+  "width_px": 3319,
+  "height_px": 990,
+  "generated_by": "scripts/stage06e/make_final_figures.py",
+  "script_sha256": "528e9d888073c6c527b86f07e2d5df15182652a31946f2271d191f39caa9644f",
+  "input_hashes": {
+    "results/stage06e/final_analysis/dataset_metrics.csv": "6523bfec02b1a891594cacf42e2c462516768bb8a83bc0608343c10f1a2b5a59"
+  },
+  "visual_review": "programmatic image read/shape/finite checks only; no visual-judge acceptance claimed"
+}

@@ -1,0 +1,14 @@
+{
+  "scope": "E03 seed42 descriptive only; 80 hosts x2 clips x13 conditions",
+  "metric_definition": "e03_attack10_mean_ber and e03_exact_rate; fractions converted to percent",
+  "figure": "figures/final/fig05_e03_long_audio_ber_exact.png",
+  "figure_sha256": "821d317daee8f7d2d358ec4bee5819e9b42ed9d9ba8ee715eb91fa3d02d0c4cb",
+  "width_px": 3003,
+  "height_px": 1509,
+  "generated_by": "scripts/stage06e/make_final_figures.py",
+  "script_sha256": "528e9d888073c6c527b86f07e2d5df15182652a31946f2271d191f39caa9644f",
+  "input_hashes": {
+    "results/stage06e/final_analysis/e03_metrics.csv": "982783e19a712e425c02f16c4bd185ebcdc177058017ccaab30e6ff2c98dd3b5"
+  },
+  "visual_review": "programmatic image read/shape/finite checks only; no visual-judge acceptance claimed"
+}

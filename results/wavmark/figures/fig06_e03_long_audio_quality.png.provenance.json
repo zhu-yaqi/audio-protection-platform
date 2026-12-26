@@ -1,0 +1,14 @@
+{
+  "scope": "E03 seed42 descriptive only; host-level quality deduplicated",
+  "metric_definition": "e03_quality.csv; finite values only; valid n shown",
+  "figure": "figures/final/fig06_e03_long_audio_quality.png",
+  "figure_sha256": "814ac2044058fe11662639a811495c4dd07877be90f353b85c71b46d579c80a0",
+  "width_px": 3334,
+  "height_px": 991,
+  "generated_by": "scripts/stage06e/make_final_figures.py",
+  "script_sha256": "528e9d888073c6c527b86f07e2d5df15182652a31946f2271d191f39caa9644f",
+  "input_hashes": {
+    "results/stage06e/final_analysis/e03_quality.csv": "d72eee3253a16a213ffe65e718cbea21bb46466551b2f73fa96a53a58e07334c"
+  },
+  "visual_review": "programmatic image read/shape/finite checks only; no visual-judge acceptance claimed"
+}

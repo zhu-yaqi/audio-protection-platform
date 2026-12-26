@@ -1,0 +1,16 @@
+item,status,evidence
+Phase 1 env/upstream/vectors/smoke,COMPLETED_PASS,docs/PHASE1_REPORT.md
+Phase 2 algorithm walkthrough + E01-E07,COMPLETED_PASS,docs/PHASE2_REPORT.md
+"Phase 3 dataset 1,905 clips + 20-clip pilot",COMPLETED_PASS,docs/PHASE3_REPORT.md
+"Phase 4 PCM16 Table 1 full (15,240 cases)",COMPLETED_OBSERVED_FAILURES_CONDITIONAL_PASS,docs/PHASE4_REPORT.md
+"Phase 4B unquantized candidate full (15,240 cases)",COMPLETED_RECONSTRUCTED_CANDIDATE_NOT_AUTHOR_PROTOCOL,docs/phase4/PHASE4B_FINAL_REPORT.md
+"Phase 5A core ablations (5 configs x 15,240)",COMPLETE_FULL_CORE_PASS,docs/phase5/PHASE5A_FINAL_REPORT.md
+Phase 5A full negative controls (5 configs),PASS,docs/phase5/PHASE5A_CONTROLS_FINAL_REPORT.md
+Phase 5B QIM Delta LibriSpeech positive sweep (5 new points),PASS,docs/phase5/PHASE5B_FINAL_REPORT.md
+Phase 5B operating-point wrong-key/unsigned controls,NOT_RUN,paper per-point counts UNKNOWN; positive runner only
+Phase 5B NB profile (SIMSAMU),BLOCKED_MISSING_DATA,external data not downloaded
+Table 8 18-corpora column,NOT_RUN_PHASE5C_DATA_MISSING,docs/phase5/PHASE5C_DATA_AND_RESOURCE_PLAN.md
+Six optional Phase 5A ablation configs,NOT_RUN,user deferred
+Phase 5C 18 corpora + envelope,NOT_RUN_PLAN_ONLY,docs/phase5/PHASE5C_DATA_AND_RESOURCE_PLAN.md
+Phase 5D AudioSeal/WavMark/neural enhancement,NOT_RUN_PLAN_ONLY,docs/phase5/PHASE5D_MODEL_AND_DEPENDENCY_PLAN.md
+GPU / new packages / new data downloads,NOT_USED_NOT_PERFORMED,"CPU-only, CUDA_VISIBLE_DEVICES empty"

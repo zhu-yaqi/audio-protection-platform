@@ -1,0 +1,32 @@
+Audio clips in this folder
+==========================
+
+0000_librispeech_5639-40744-0030.wav
+0001_librispeech_8555-284447-0010.wav
+0002_librispeech_3570-5695-0012.wav
+
+Source: LibriSpeech ASR corpus, test-clean subset (utterance IDs in the file names).
+LibriSpeech ships 16 kHz FLAC. These are the 10-second, 44.1 kHz mono 16-bit PCM
+versions used in the paper's experiments.
+
+  V. Panayotov, G. Chen, D. Povey and S. Khudanpur,
+  "LibriSpeech: an ASR corpus based on public domain audio books,"
+  Proc. IEEE ICASSP 2015, pp. 5206-5210.
+  https://www.openslr.org/12
+
+License: Creative Commons Attribution 4.0 International (CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/
+
+Release-specific scope and transformations
+==========================================
+This release contains only 0000_librispeech_5639-40744-0030.wav from the
+upstream list above. The frontend apc_demo_10s.wav is its byte-for-byte copy.
+The frontend wavmark_demo_8s.wav is resampled to 16 kHz mono and cropped to
+8.02 seconds; wavmark_demo_1s.wav is its first second. These are demonstration
+derivatives, not new paper-benchmark samples. Retain this attribution and the
+CC BY 4.0 link when sharing the audio or derivatives.
+
+The recordings come from LibriVox public domain audiobooks. The original upstream
+note described browser playback, watermarking and attacks on unmodified experiment
+clips. In this release, only the source clip and explicitly described derivatives
+above are distributed; the application processes them through the local API.

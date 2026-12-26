@@ -1,0 +1,34 @@
+{
+  "returncode": 2,
+  "stderr": "",
+  "result": {
+    "ok": false,
+    "issues": [
+      "incomplete, failed, duplicate, or invalid E03 results"
+    ],
+    "fingerprints": {
+      "checkpoint_sha256": "6619237d34f086bb6f36599b2c58559d9d79bc99e9752423f3c4e7b5513e0249",
+      "manifest_sha256": "50f0fad4717e7e63891e970f4c2b7548629845b39b0dbfa76fe92b29c287d9c3",
+      "config_sha256": "0167a147291324e67fb989a9f1e2470b3f6cd29b334bb7e8d6ba274d144362af"
+    },
+    "expected_hosts": 80,
+    "expected_rows": 2080,
+    "seeds": [
+      42
+    ],
+    "clips": [
+      "no_clip",
+      "random_0_to_1s"
+    ],
+    "mode": "postcheck",
+    "observed_rows": 2080,
+    "missing_keys": 0,
+    "unexpected_keys": 0,
+    "duplicate_keys": 0,
+    "failed_rows": 0,
+    "invalid_metric_values": 26,
+    "missing_host_json": 0,
+    "invalid_run_ids": 0,
+    "duplicate_run_ids": 0
+  }
+}

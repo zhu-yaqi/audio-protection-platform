@@ -1,0 +1,14 @@
+{
+  "scope": "Protocol B seed42; overall 1600 hosts; 10 paper attack categories",
+  "metric_definition": "attack_category_ber; plot percent",
+  "figure": "figures/final/fig02_ten_attack_ber_protocol_B.png",
+  "figure_sha256": "72ded8d15eec31123425e206d4585d783040d5987f259bc35e09b9f635d42512",
+  "width_px": 2828,
+  "height_px": 1018,
+  "generated_by": "scripts/stage06e/make_final_figures.py",
+  "script_sha256": "528e9d888073c6c527b86f07e2d5df15182652a31946f2271d191f39caa9644f",
+  "input_hashes": {
+    "results/stage06e/final_analysis/attack_metrics.csv": "744c6ebfc0aba847fc3870c701b080d2775069c45cb6848b5eae31e92c61caf6"
+  },
+  "visual_review": "programmatic image read/shape/finite checks only; no visual-judge acceptance claimed"
+}

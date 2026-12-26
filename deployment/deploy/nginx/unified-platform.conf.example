@@ -1,0 +1,82 @@
+# Example Nginx reverse proxy for the unified platform (HTTPS).
+# Replace example.com, certificate paths, log paths and upstream if needed.
+# Not installed or started by local setup; see docs/deployment/cloud_readiness.md.
+
+# Place this file under http{}; use the Ubuntu 22.04 Nginx 1.18 syntax.
+log_format upl_safe '$remote_addr $request_method $uri $status $request_time';
+limit_req_zone $binary_remote_addr zone=upl_rate:10m rate=5r/s;
+limit_req_zone $binary_remote_addr zone=upl_login:10m rate=10r/m;
+limit_conn_zone $binary_remote_addr zone=upl_conn:10m;
+
+upstream unified_platform_backend {
+    server 127.0.0.1:8000 max_fails=2 fail_timeout=10s;
+    keepalive 8;
+}
+
+server {
+    listen 80;
+    listen [::]:80;
+    server_name platform.example.com;
+    server_tokens off;
+    return 301 https://$host$request_uri;
+}
+
+server {
+    listen 443 ssl http2;
+    listen [::]:443 ssl http2;
+    server_name platform.example.com;
+    server_tokens off;
+
+    ssl_certificate     /etc/letsencrypt/live/platform.example.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/platform.example.com/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_prefer_server_ciphers off;
+    ssl_session_cache shared:SSL:10m;
+    ssl_session_timeout 1d;
+
+    # 20 MiB upload + multipart/form overhead; application enforces exact per-service limits.
+    client_max_body_size 22m;
+    client_body_timeout 20s;
+    send_timeout 200s;
+
+    add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header X-Frame-Options "DENY" always;
+    add_header Referrer-Policy "no-referrer" always;
+
+    access_log /var/log/nginx/unified-platform.access.log upl_safe;
+    error_log  /var/log/nginx/unified-platform.error.log warn;
+
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_set_header Connection "";
+    proxy_connect_timeout 5s;
+    proxy_send_timeout 200s;
+    proxy_read_timeout 200s;
+
+    # Login endpoint: stricter edge limit. Application also rate-limits and authenticates.
+    location = /api/auth/login {
+        limit_req zone=upl_login burst=4 nodelay;
+        limit_req_status 429;
+        proxy_pass http://unified_platform_backend;
+    }
+
+    # Hide interactive API docs in cloud unless explicitly approved. Markdown reference is in docs/.
+    location = /api/docs {
+        return 404;
+    }
+    location = /api/openapi.json {
+        return 404;
+    }
+
+    location / {
+        limit_req zone=upl_rate burst=20 nodelay;
+        limit_req_status 429;
+        limit_conn upl_conn 8;
+        limit_conn_status 429;
+        proxy_pass http://unified_platform_backend;
+    }
+}

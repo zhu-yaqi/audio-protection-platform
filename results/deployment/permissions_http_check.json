@@ -1,0 +1,53 @@
+{
+  "kind": "HTTP_ONLY_NOT_GUI",
+  "status": "OBSERVED",
+  "observations": [
+    {
+      "actor": "anonymous",
+      "artifact_origin": "admin GUI Official encode",
+      "href": "/api/artifacts/8e973079dc1d4fdbac4286d907ecc9d8/watermarked.wav?download=1",
+      "status_code": 401,
+      "bytes": 126
+    },
+    {
+      "actor": "admin",
+      "login_status": 200,
+      "artifact_origin": "admin GUI Official encode",
+      "href": "/api/artifacts/8e973079dc1d4fdbac4286d907ecc9d8/watermarked.wav?download=1",
+      "status_code": 200,
+      "bytes": 256684,
+      "sha256": "79172245e26d78abb000b763947b1ca857b06e1eaabf0044a2b98afb896120c6",
+      "after_logout_status": 401
+    },
+    {
+      "actor": "admin_after_logout",
+      "logout_status": 200,
+      "artifact_status_code": 401,
+      "access_denied": true
+    },
+    {
+      "actor": "teacher",
+      "login_status": 200,
+      "artifact_origin": "admin GUI Official encode",
+      "href": "/api/artifacts/8e973079dc1d4fdbac4286d907ecc9d8/watermarked.wav?download=1",
+      "status_code": 200,
+      "bytes": 256684,
+      "sha256": "79172245e26d78abb000b763947b1ca857b06e1eaabf0044a2b98afb896120c6",
+      "after_logout_status": 401
+    },
+    {
+      "actor": "teacher_after_logout",
+      "logout_status": 200,
+      "artifact_status_code": 401,
+      "access_denied": true
+    }
+  ],
+  "cleanup": {
+    "clean_stop_returncode": 0,
+    "loopback8123_listening_after_cleanup": false
+  },
+  "shared_authenticated_artifact_namespace_observed": true,
+  "anonymous_access_denied": true,
+  "logout_access_denied": true,
+  "interpretation": "Both authorized roles retrieved identical admin-created artifact bytes; anonymous access denied. This is a separate HTTP functional observation, not GUI coverage or a claim of per-user ownership isolation."
+}

@@ -1,0 +1,740 @@
+{
+  "apc": {
+    "badge": "Phase 4 PCM16 · 15,240 cases",
+    "cases": [
+      {
+        "badge": "验签成功",
+        "description": "Phase 2 E07 小规模端到端实验：使用正确公钥验证 Control 水印音频，消息提取与 Ed25519 验签均通过。",
+        "fields": [
+          {
+            "label": "来源实验",
+            "value": "APC Phase 2 / E07 端到端"
+          },
+          {
+            "label": "clip_id",
+            "value": "0000_librispeech_5639-40744-0030"
+          },
+          {
+            "label": "case",
+            "value": "control_correct_key_watermarked"
+          },
+          {
+            "label": "actual_verified",
+            "value": "True"
+          },
+          {
+            "label": "message_match",
+            "value": "True"
+          },
+          {
+            "label": "channel / profile",
+            "value": "phase / wb"
+          },
+          {
+            "label": "path / rs_corrected",
+            "value": "header / 10"
+          },
+          {
+            "label": "reason",
+            "value": "ok"
+          },
+          {
+            "label": "verify_ms",
+            "value": "6.48791901767"
+          }
+        ],
+        "title": "E07 端到端：正确公钥验证水印音频",
+        "tone": "success"
+      },
+      {
+        "badge": "验签失败",
+        "description": "同一水印音频改用错误公钥验证，未找到可通过 RS 与 Ed25519 校验的候选，按预期拒绝。",
+        "fields": [
+          {
+            "label": "来源实验",
+            "value": "APC Phase 2 / E07 端到端"
+          },
+          {
+            "label": "clip_id",
+            "value": "0000_librispeech_5639-40744-0030"
+          },
+          {
+            "label": "case",
+            "value": "control_wrong_key_watermarked"
+          },
+          {
+            "label": "actual_verified",
+            "value": "False"
+          },
+          {
+            "label": "expected_verified",
+            "value": "False"
+          },
+          {
+            "label": "candidates_tried",
+            "value": "320"
+          },
+          {
+            "label": "rs_passes / sig_checks",
+            "value": "0 / 0"
+          },
+          {
+            "label": "reason",
+            "value": "no candidate passed RS decoding (320 tried)"
+          }
+        ],
+        "title": "E07 负控制：错误公钥被拒绝",
+        "tone": "danger"
+      },
+      {
+        "badge": "验签失败",
+        "description": "使用正确公钥验证未加水印的原始音频，候选无法通过签名验证，按预期拒绝。",
+        "fields": [
+          {
+            "label": "来源实验",
+            "value": "APC Phase 2 / E07 端到端"
+          },
+          {
+            "label": "clip_id",
+            "value": "0000_librispeech_5639-40744-0030"
+          },
+          {
+            "label": "case",
+            "value": "control_correct_key_original"
+          },
+          {
+            "label": "actual_verified",
+            "value": "False"
+          },
+          {
+            "label": "expected_verified",
+            "value": "False"
+          },
+          {
+            "label": "candidates_tried",
+            "value": "320"
+          },
+          {
+            "label": "rs_passes / sig_checks",
+            "value": "31 / 1"
+          },
+          {
+            "label": "reason",
+            "value": "signature invalid (1 candidate(s) passed RS with a consistent length; none verified under this public key)"
+          }
+        ],
+        "title": "E07 负控制：未签名原音被拒绝",
+        "tone": "danger"
+      },
+      {
+        "badge": "科研失败样本",
+        "description": "PCM16 全量主实验的 identity 条件仍有 3 个样本验证失败。这些失败被保留并计入分母，未删除样本或重选密钥。",
+        "fields": [
+          {
+            "label": "来源实验",
+            "value": "APC Phase 4 / 主实验 failure_cases.csv"
+          },
+          {
+            "label": "clip_id",
+            "value": "ls_121-121726-w0001"
+          },
+          {
+            "label": "condition",
+            "value": "identity"
+          },
+          {
+            "label": "watermarked_closed_loop_verified",
+            "value": "False"
+          },
+          {
+            "label": "reason",
+            "value": "no candidate passed RS decoding (460 tried)"
+          },
+          {
+            "label": "candidates_tried / rs_passes / sig_checks",
+            "value": "460 / 0 / 0"
+          },
+          {
+            "label": "PESQ-WB / SNR dB",
+            "value": "3.717 / 20.12"
+          },
+          {
+            "label": "RS 纠错 / 相位 BER",
+            "value": "— / 0.2767"
+          }
+        ],
+        "title": "Phase 4 Identity 条件真实失败案例",
+        "tone": "danger"
+      }
+    ],
+    "figures": [
+      {
+        "caption": "Phase 4 PCM16 主实验 1,905 clips × 8 条件的本地复现验签率与论文报告值对比。",
+        "sha256": "539a927e68f298ff92b4ea991fc380dea1f71f8475723b938b4426e25a1bdbfa",
+        "source": "APC/results/phase4/figures/fig01_paper_vs_repro_verification.png",
+        "src": "/api/cases-assets/apc_phase4_paper_vs_repro.png",
+        "title": "APC：论文与本次复现验签率对比"
+      },
+      {
+        "caption": "Phase 4 主实验 60 个正样本失败条件在八种攻击/传输条件下的分布，失败计入分母。",
+        "sha256": "2ba2ebf97818e33d79bdc10e55fa91790399b2e515c496fb83a6bcc6af4aba2b",
+        "source": "APC/results/phase4/figures/fig12_failures_by_attack.png",
+        "src": "/api/cases-assets/apc_phase4_failures_by_attack.png",
+        "title": "APC：失败样本按条件分布"
+      },
+      {
+        "caption": "Phase 4 错误公钥 0/15,240、未签名原音 0/1,905 接受的负控制结果。",
+        "sha256": "774ed80cfba68a21f58bb555c5493871ba0a69219151589f6aa821e8aca324ba",
+        "source": "APC/results/phase4/figures/fig15_negative_controls.png",
+        "src": "/api/cases-assets/apc_phase4_negative_controls.png",
+        "title": "APC：负控制结果（错误公钥 / 未签名原音）"
+      },
+      {
+        "caption": "Phase 2 E07 小规模端到端实验的真实验证路径与延迟记录。",
+        "sha256": "1073c753696f6b81fccf574c4846a1ae09a49ab20dc6c118f7a732b69ead0ba2",
+        "source": "APC/results/phase2/figures/e07_verification.png",
+        "src": "/api/cases-assets/apc_e07_verification.png",
+        "title": "APC E07：端到端验证路径"
+      }
+    ],
+    "overview_cards": [
+      {
+        "label": "Phase 4 PCM16 主实验",
+        "sub": "verified / cases（8 条件 × 1,905 clips）",
+        "value": "15,180 / 15,240"
+      },
+      {
+        "label": "Identity 验签",
+        "sub": "99.84% · 失败样本计入分母",
+        "value": "1,902 / 1,905"
+      },
+      {
+        "label": "Wrong-key 负控制",
+        "sub": "接受数 / 调用数（PCM16 API-call 级）",
+        "value": "0 / 15,240"
+      },
+      {
+        "label": "Unsigned 负控制",
+        "sub": "接受数 / 调用数（原始未签名音频）",
+        "value": "0 / 1,905"
+      }
+    ],
+    "quality_rows": [
+      {
+        "attack": "Identity",
+        "pesq": "3.814",
+        "snr": "21.32",
+        "stoi": "0.9960"
+      },
+      {
+        "attack": "MP3 128k",
+        "pesq": "3.813",
+        "snr": "19.91",
+        "stoi": "0.9959"
+      },
+      {
+        "attack": "OGG 128k",
+        "pesq": "3.812",
+        "snr": "20.56",
+        "stoi": "0.9953"
+      },
+      {
+        "attack": "FLAC",
+        "pesq": "3.814",
+        "snr": "21.32",
+        "stoi": "0.9960"
+      },
+      {
+        "attack": "Resample 16k",
+        "pesq": "3.815",
+        "snr": "21.28",
+        "stoi": "0.9960"
+      },
+      {
+        "attack": "Tail zero 10%",
+        "pesq": "2.575",
+        "snr": "10.32",
+        "stoi": "0.9133"
+      },
+      {
+        "attack": "Tail zero 20%",
+        "pesq": "2.032",
+        "snr": "7.11",
+        "stoi": "0.8087"
+      },
+      {
+        "attack": "Low-pass 8k",
+        "pesq": "3.820",
+        "snr": "21.29",
+        "stoi": "0.9960"
+      }
+    ],
+    "subtitle": "Phase 4 PCM16 全量主实验：1,905 条 LibriSpeech 10 秒片段 × 8 种条件；执行 PASS，观察到 60 个正样本失败（计入分母），阶段验收 CONDITIONAL_PASS。",
+    "title": "APC 真实实验与案例",
+    "verification_rows": [
+      {
+        "attack": "Identity",
+        "condition": "identity",
+        "n": "1905",
+        "paper": "1902 / 1905（99.84%）",
+        "rate": "99.84%",
+        "rejected": "3",
+        "unquantized": "1905 / 1905（100.00%）",
+        "verified": "1902"
+      },
+      {
+        "attack": "MP3 128k",
+        "condition": "mp3_128",
+        "n": "1905",
+        "paper": "1900 / 1905（99.74%）",
+        "rate": "99.79%",
+        "rejected": "4",
+        "unquantized": "1905 / 1905（100.00%）",
+        "verified": "1901"
+      },
+      {
+        "attack": "OGG 128k",
+        "condition": "ogg_128",
+        "n": "1905",
+        "paper": "1873 / 1905（98.32%）",
+        "rate": "98.11%",
+        "rejected": "36",
+        "unquantized": "1900 / 1905（99.74%）",
+        "verified": "1869"
+      },
+      {
+        "attack": "FLAC",
+        "condition": "flac",
+        "n": "1905",
+        "paper": "1902 / 1905（99.84%）",
+        "rate": "99.84%",
+        "rejected": "3",
+        "unquantized": "1905 / 1905（100.00%）",
+        "verified": "1902"
+      },
+      {
+        "attack": "Resample 16k",
+        "condition": "resample_16k_roundtrip",
+        "n": "1905",
+        "paper": "1902 / 1905（99.84%）",
+        "rate": "99.79%",
+        "rejected": "4",
+        "unquantized": "1905 / 1905（100.00%）",
+        "verified": "1901"
+      },
+      {
+        "attack": "Tail zero 10%",
+        "condition": "tail_zero_10pct",
+        "n": "1905",
+        "paper": "1902 / 1905（99.84%）",
+        "rate": "99.84%",
+        "rejected": "3",
+        "unquantized": "1905 / 1905（100.00%）",
+        "verified": "1902"
+      },
+      {
+        "attack": "Tail zero 20%",
+        "condition": "tail_zero_20pct",
+        "n": "1905",
+        "paper": "1902 / 1905（99.84%）",
+        "rate": "99.84%",
+        "rejected": "3",
+        "unquantized": "1905 / 1905（100.00%）",
+        "verified": "1902"
+      },
+      {
+        "attack": "Low-pass 8k",
+        "condition": "lowpass_8k_butterworth4_zerophase",
+        "n": "1905",
+        "paper": "1902 / 1905（99.84%）",
+        "rate": "99.79%",
+        "rejected": "4",
+        "unquantized": "1904 / 1905（99.95%）",
+        "verified": "1901"
+      }
+    ]
+  },
+  "bundle_samples_disclaimer": "演示 WAV 源自 LibriSpeech test-clean（CC BY 4.0）并保留署名；WavMark 文件为 16 kHz 衍生版本，仅做重采样与裁剪，不是本项目实验结果测量值。",
+  "disclaimer": "本页面所有数值、案例与图像均只读整理自 APC 与 WavMark 项目中已经存在的真实实验结果文件（来源路径与 SHA-256 见页面末尾）。未重新训练、未修改历史实验产出，也未使用示意数据冒充真实结果。在线交互页面的处理结果由实时 API 产生，并在各自结果区单独显示。 E03 对比仅描述性展示：Official E03来源链存在缺口，不能据此作严格可比性结论",
+  "generated_at": "2026-12-25T00:00:00+08:00",
+  "samples": {
+    "apc_demo_10s.wav": {
+      "bytes": 882044,
+      "channels": 1,
+      "description": "LibriSpeech test-clean 官方 10 秒测试音频；用于 APC 签名/验证演示，不是本项目算法实验测量结果。",
+      "duration_seconds": 10.0,
+      "format": "PCM16 WAV",
+      "frames": 441000,
+      "license": "CC BY 4.0",
+      "sample_rate": 44100,
+      "sha256": "dfd2a679eec29b23b6823bcf03b825f8ebe7585439e71c0952f086669f51811c",
+      "source": "APC/upstream/apcaw-python/tests/media/0000_librispeech_5639-40744-0030.wav"
+    },
+    "wavmark_demo_1s.wav": {
+      "bytes": 32044,
+      "channels": 1,
+      "description": "由上述 LibriSpeech CC BY 4.0 音频重采样为 16 kHz 单声道并截取前 1.0 秒；用于 WavMark 演示。",
+      "duration_seconds": 1.0,
+      "format": "PCM16 WAV",
+      "frames": 16000,
+      "license": "CC BY 4.0",
+      "sample_rate": 16000,
+      "sha256": "ad2f741f83ce9779f12f27299bd8060b72415a00f8feedd6fe93cb8b952a14e4",
+      "source": "derived from assets/audio/0000_librispeech_5639-40744-0030.wav"
+    },
+    "wavmark_demo_8s.wav": {
+      "bytes": 256684,
+      "channels": 1,
+      "description": "由上述 LibriSpeech CC BY 4.0 音频重采样为 16 kHz 单声道并截取前 8.02 秒（7 个标准分片）；用于 WavMark 演示。",
+      "duration_seconds": 8.02,
+      "format": "PCM16 WAV",
+      "frames": 128320,
+      "license": "CC BY 4.0",
+      "sample_rate": 16000,
+      "sha256": "ee68fad899d67983740b9c3b83ea01b0eefb7d400ca2f99c8365a40a2d0e368c",
+      "source": "derived from assets/audio/0000_librispeech_5639-40744-0030.wav"
+    }
+  },
+  "schema": "deployment-cases-v1",
+  "sources": [
+    {
+      "project": "Demo",
+      "path": "assets/audio/0000_librispeech_5639-40744-0030.wav",
+      "bytes": 882044,
+      "sha256": "dfd2a679eec29b23b6823bcf03b825f8ebe7585439e71c0952f086669f51811c"
+    },
+    {
+      "project": "Demo",
+      "path": "assets/audio/LibriSpeech_ATTRIBUTION.txt",
+      "bytes": 1530,
+      "sha256": "9e43fdf211db44fa64815ebbde6fd716285d416bd90eaa0e3cf0de74dbb738b2"
+    },
+    {
+      "project": "Demo",
+      "path": "deployment/frontend/assets/samples/apc_demo_10s.wav",
+      "bytes": 882044,
+      "sha256": "dfd2a679eec29b23b6823bcf03b825f8ebe7585439e71c0952f086669f51811c"
+    },
+    {
+      "project": "Demo",
+      "path": "deployment/frontend/assets/samples/wavmark_demo_1s.wav",
+      "bytes": 32044,
+      "sha256": "ad2f741f83ce9779f12f27299bd8060b72415a00f8feedd6fe93cb8b952a14e4"
+    },
+    {
+      "project": "Demo",
+      "path": "deployment/frontend/assets/samples/wavmark_demo_8s.wav",
+      "bytes": 256684,
+      "sha256": "ee68fad899d67983740b9c3b83ea01b0eefb7d400ca2f99c8365a40a2d0e368c"
+    },
+    {
+      "project": "Demo",
+      "path": "deployment/frontend/assets/cases/apc_phase4_paper_vs_repro.png",
+      "bytes": 128502,
+      "sha256": "539a927e68f298ff92b4ea991fc380dea1f71f8475723b938b4426e25a1bdbfa"
+    },
+    {
+      "project": "Demo",
+      "path": "deployment/frontend/assets/cases/apc_phase4_failures_by_attack.png",
+      "bytes": 63382,
+      "sha256": "2ba2ebf97818e33d79bdc10e55fa91790399b2e515c496fb83a6bcc6af4aba2b"
+    },
+    {
+      "project": "Demo",
+      "path": "deployment/frontend/assets/cases/apc_phase4_negative_controls.png",
+      "bytes": 53091,
+      "sha256": "774ed80cfba68a21f58bb555c5493871ba0a69219151589f6aa821e8aca324ba"
+    },
+    {
+      "project": "Demo",
+      "path": "deployment/frontend/assets/cases/apc_e07_verification.png",
+      "bytes": 85934,
+      "sha256": "1073c753696f6b81fccf574c4846a1ae09a49ab20dc6c118f7a732b69ead0ba2"
+    },
+    {
+      "project": "Demo",
+      "path": "deployment/frontend/assets/cases/wavmark_protocolB_dataset_ber_exact.png",
+      "bytes": 144560,
+      "sha256": "18e9e5b6316abb4e6183bdefe3864b414afb60122b3fc65773f09b486c76c69a"
+    },
+    {
+      "project": "Demo",
+      "path": "deployment/frontend/assets/cases/wavmark_protocolB_ten_attack_ber.png",
+      "bytes": 124550,
+      "sha256": "72ded8d15eec31123425e206d4585d783040d5987f259bc35e09b9f635d42512"
+    },
+    {
+      "project": "Demo",
+      "path": "deployment/frontend/assets/cases/wavmark_protocolB_quality.png",
+      "bytes": 143234,
+      "sha256": "ffc5c090085ddc1638fff8ef697f8ccf9f66d5d48b799caf0968eb3a21992e7d"
+    },
+    {
+      "project": "Demo",
+      "path": "deployment/frontend/assets/cases/wavmark_e03_long_audio_ber_exact.png",
+      "bytes": 187936,
+      "sha256": "821d317daee8f7d2d358ec4bee5819e9b42ed9d9ba8ee715eb91fa3d02d0c4cb"
+    },
+    {
+      "project": "APC",
+      "path": "results/apc/tables/table1_verification_rate.csv",
+      "bytes": 2467,
+      "sha256": "4b8b2d49da841c4a565bb9bd28a5de7517d23d7cf5b8ca9c5838160376772654"
+    },
+    {
+      "project": "APC",
+      "path": "results/apc/tables/table1_quality_vs_paper.csv",
+      "bytes": 3584,
+      "sha256": "a7c29d6cd58c42c8948d6b47c8c68b30879012605b1bee81631cf42f0572fa2f"
+    },
+    {
+      "project": "APC",
+      "path": "results/apc/tables/table2_ablation.csv",
+      "bytes": 2849,
+      "sha256": "e8edc5e4fb993657be55edbaad5d8066f34e08f985189565120a7d03e2a1e778"
+    },
+    {
+      "project": "APC",
+      "path": "results/apc/tables/table8_qim_operating_points.csv",
+      "bytes": 3105,
+      "sha256": "eccac2f45b335bdf4b42c9cd0d01598f19e8c5d4e7c2321b82ebf7c12f2931ed"
+    },
+    {
+      "project": "APC",
+      "path": "results/apc/tables/negative_controls_summary.csv",
+      "bytes": 3904,
+      "sha256": "f86af14a74b9168973791e6fdc542ca875cadcec48a25a1d3da4ee96107dd1e9"
+    },
+    {
+      "project": "WavMark",
+      "path": "results/wavmark/analysis/dataset_metrics.csv",
+      "bytes": 35475,
+      "sha256": "6523bfec02b1a891594cacf42e2c462516768bb8a83bc0608343c10f1a2b5a59"
+    },
+    {
+      "project": "WavMark",
+      "path": "results/wavmark/analysis/attack_metrics.csv",
+      "bytes": 41237,
+      "sha256": "744c6ebfc0aba847fc3870c701b080d2775069c45cb6848b5eae31e92c61caf6"
+    },
+    {
+      "project": "WavMark",
+      "path": "results/wavmark/analysis/e03_metrics.csv",
+      "bytes": 24494,
+      "sha256": "982783e19a712e425c02f16c4bd185ebcdc177058017ccaab30e6ff2c98dd3b5"
+    },
+    {
+      "project": "WavMark",
+      "path": "results/wavmark/analysis/e03_quality.csv",
+      "bytes": 6801,
+      "sha256": "d72eee3253a16a213ffe65e718cbea21bb46466551b2f73fa96a53a58e07334c"
+    }
+  ],
+  "wavmark": {
+    "attack_rows": [
+      {
+        "condition": "Clean",
+        "cv_ber": "3.91%",
+        "cv_exact": "76.12%",
+        "official_ber": "0.73%",
+        "official_exact": "91.50%"
+      },
+      {
+        "condition": "RN",
+        "cv_ber": "7.31%",
+        "cv_exact": "61.75%",
+        "official_ber": "5.04%",
+        "official_exact": "53.75%"
+      },
+      {
+        "condition": "SS",
+        "cv_ber": "4.80%",
+        "cv_exact": "71.38%",
+        "official_ber": "1.50%",
+        "official_exact": "81.94%"
+      },
+      {
+        "condition": "LP",
+        "cv_ber": "6.34%",
+        "cv_exact": "69.38%",
+        "official_ber": "1.68%",
+        "official_exact": "86.19%"
+      },
+      {
+        "condition": "MF",
+        "cv_ber": "10.36%",
+        "cv_exact": "55.25%",
+        "official_ber": "6.43%",
+        "official_exact": "56.69%"
+      },
+      {
+        "condition": "RS",
+        "cv_ber": "8.03%",
+        "cv_exact": "59.09%",
+        "official_ber": "1.89%",
+        "official_exact": "83.00%"
+      },
+      {
+        "condition": "AS",
+        "cv_ber": "4.00%",
+        "cv_exact": "75.75%",
+        "official_ber": "0.76%",
+        "official_exact": "91.19%"
+      },
+      {
+        "condition": "LC",
+        "cv_ber": "5.41%",
+        "cv_exact": "71.88%",
+        "official_ber": "1.20%",
+        "official_exact": "88.25%"
+      },
+      {
+        "condition": "QTZ",
+        "cv_ber": "5.07%",
+        "cv_exact": "70.69%",
+        "official_ber": "3.51%",
+        "official_exact": "62.00%"
+      },
+      {
+        "condition": "EA",
+        "cv_ber": "5.72%",
+        "cv_exact": "65.19%",
+        "official_ber": "4.29%",
+        "official_exact": "51.38%"
+      },
+      {
+        "condition": "TS",
+        "cv_ber": "7.69%",
+        "cv_exact": "52.09%",
+        "official_ber": "10.21%",
+        "official_exact": "29.75%"
+      }
+    ],
+    "badge": "Protocol B · E03",
+    "demo": {
+      "facts": [
+        "40 / 40 精确解码：True",
+        "平均 BER 0.00%",
+        "平均 SNR 39.14 dB",
+        "参数总量 2,481,712 · 244 个参数张量"
+      ],
+      "text": "官方低层接口 model.encode / model.decode（32-bit 消息），5 条随机消息 × 8 个 1 秒片段，共 40 次真实往返。该冒烟只验证基础链路，不等同于论文正式评估。",
+      "title": "Stage 01 低层推理冒烟（历史真实运行）"
+    },
+    "e03_rows": [
+      {
+        "cv": "2.15%",
+        "label": "E03 attack-10 mean BER",
+        "official": "0.45%"
+      },
+      {
+        "cv": "89.04%",
+        "label": "E03 Exact Rate (no_clip)",
+        "official": "97.31%"
+      },
+      {
+        "cv": "34.75 dB",
+        "label": "E03 global SNR",
+        "official": "36.49 dB"
+      },
+      {
+        "cv": "3.821",
+        "label": "E03 PESQ-WB",
+        "official": "4.224"
+      }
+    ],
+    "figures": [
+      {
+        "caption": "seed 42、1,600 hosts（四数据集各 400），Official WavMark 与 WavMark-CV Final 对比。",
+        "sha256": "18e9e5b6316abb4e6183bdefe3864b414afb60122b3fc65773f09b486c76c69a",
+        "source": "WavMark/figures/final/fig01_dataset_ber_exact_protocol_B.png",
+        "src": "/api/cases-assets/wavmark_protocolB_dataset_ber_exact.png",
+        "title": "WavMark Protocol B：各数据集 BER 与 Exact Rate"
+      },
+      {
+        "caption": "Clean 与十类攻击条件（Protocol B overall）下两个模型的 BER 对比。",
+        "sha256": "72ded8d15eec31123425e206d4585d783040d5987f259bc35e09b9f635d42512",
+        "source": "WavMark/figures/final/fig02_ten_attack_ber_protocol_B.png",
+        "src": "/api/cases-assets/wavmark_protocolB_ten_attack_ber.png",
+        "title": "WavMark Protocol B：Clean 与十种攻击 BER"
+      },
+      {
+        "caption": "两个模型在 Protocol B 数据集上的嵌入音频 SNR 与 PESQ-WB 质量分布。",
+        "sha256": "ffc5c090085ddc1638fff8ef697f8ccf9f66d5d48b799caf0968eb3a21992e7d",
+        "source": "WavMark/figures/final/fig03_quality_snr_pesq_protocol_B.png",
+        "src": "/api/cases-assets/wavmark_protocolB_quality.png",
+        "title": "WavMark Protocol B：质量指标 SNR 与 PESQ"
+      },
+      {
+        "caption": "10-bit pattern + 22-bit payload 长音频协议在 E03 80 hosts 上的真实评估结果（含 no_clip 与随机裁剪条件）。",
+        "sha256": "821d317daee8f7d2d358ec4bee5819e9b42ed9d9ba8ee715eb91fa3d02d0c4cb",
+        "source": "WavMark/figures/final/fig05_e03_long_audio_ber_exact.png",
+        "src": "/api/cases-assets/wavmark_e03_long_audio_ber_exact.png",
+        "title": "WavMark E03 长音频：BER 与 Exact Rate"
+      }
+    ],
+    "model_comparison": [
+      {
+        "cv": "6.47%",
+        "label": "攻击均值 BER",
+        "note": "每个 host 先按攻击类别平均，再对 10 类攻击等权平均（Protocol B overall）",
+        "official": "3.65%"
+      },
+      {
+        "cv": "3.91%",
+        "label": "Clean BER",
+        "note": "Clean 条件的逐样本 BER 均值",
+        "official": "0.73%"
+      },
+      {
+        "cv": "76.12%",
+        "label": "Clean Exact Rate",
+        "note": "Clean 条件下 32 bit 完全正确的样本比例",
+        "official": "91.50%"
+      },
+      {
+        "cv": "64.60%",
+        "label": "全部条件 Exact Rate",
+        "note": "Clean + 十类攻击条件的整体 exact rate",
+        "official": "68.34%"
+      },
+      {
+        "cv": "33.87 dB",
+        "label": "SNR",
+        "note": "嵌入后音频相对原始宿主音频的信噪比均值",
+        "official": "37.75 dB"
+      },
+      {
+        "cv": "3.659",
+        "label": "PESQ",
+        "note": "PESQ-WB raw MOS 均值；高值更好",
+        "official": "4.323"
+      }
+    ],
+    "overview_cards": [
+      {
+        "label": "Protocol B 评估规模",
+        "sub": "seed 42 · 四数据集各 400 · 32-bit 片段评估",
+        "value": "1,600 hosts"
+      },
+      {
+        "label": "攻击均值 BER",
+        "sub": "Official / WavMark-CV Final（10 类攻击等权均值）",
+        "value": "3.65% / 6.47%"
+      },
+      {
+        "label": "Clean Exact Rate",
+        "sub": "Official / WavMark-CV Final",
+        "value": "91.5% / 76.1%"
+      },
+      {
+        "label": "E03 长音频 Exact Rate",
+        "sub": "no_clip overall · 10-bit pattern + 22-bit payload",
+        "value": "97.3% / 89.0%"
+      }
+    ],
+    "protocol": "Protocol B · seed 42 · 1,600 hosts（LibriSpeech / FMA / AudioSet / Common Voice 各 400）",
+    "subtitle": "模型均为冻结权重，未在本部署阶段重新训练：Official WavMark（官方 step 59000 权重）与 WavMark-CV Final（step 69350，自建 Common Voice 从零训练基线）。",
+    "title": "WavMark 真实实验与模型对比"
+  }
+}

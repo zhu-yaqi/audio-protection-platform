@@ -1,0 +1,2 @@
+official {"encode_status": "ok", "single_fragment_no_guard": true, "segments": 1, "skipped": 0, "tail_seconds": 0.0, "decode_status": "ok", "ber_percent": 0.0, "exact_match": true, "snr_db": 33.1435, "pesq": 3.999}
+wavmark_cv {"encode_status": "ok", "single_fragment_no_guard": true, "segments": 1, "skipped": 0, "tail_seconds": 0.0, "decode_status": "ok", "ber_percent": 0.0, "exact_match": true, "snr_db": 23.2974, "pesq": 2.6649}

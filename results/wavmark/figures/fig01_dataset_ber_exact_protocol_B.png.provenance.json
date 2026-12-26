@@ -1,0 +1,14 @@
+{
+  "scope": "Protocol B seed42; 1600 hosts, four datasets x400",
+  "metric_definition": "dataset_metrics.csv; fractions converted to percent for plotting",
+  "figure": "figures/final/fig01_dataset_ber_exact_protocol_B.png",
+  "figure_sha256": "18e9e5b6316abb4e6183bdefe3864b414afb60122b3fc65773f09b486c76c69a",
+  "width_px": 2271,
+  "height_px": 1012,
+  "generated_by": "scripts/stage06e/make_final_figures.py",
+  "script_sha256": "528e9d888073c6c527b86f07e2d5df15182652a31946f2271d191f39caa9644f",
+  "input_hashes": {
+    "results/stage06e/final_analysis/dataset_metrics.csv": "6523bfec02b1a891594cacf42e2c462516768bb8a83bc0608343c10f1a2b5a59"
+  },
+  "visual_review": "programmatic image read/shape/finite checks only; no visual-judge acceptance claimed"
+}

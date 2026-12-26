@@ -1,0 +1,14 @@
+{
+  "scope": "Stage06C real dev validation trajectory, seed42, 53 Arabic clips/31 speakers",
+  "metric_definition": "validation_curve.csv percent scaling for BER/exact; SNR/PESQ raw units",
+  "figure": "figures/final/fig04_training_curriculum_dev.png",
+  "figure_sha256": "dec901d21aa0c0eed417942506815a3574cdaa2b0c7d71ec17957e6e0aac1a4b",
+  "width_px": 3769,
+  "height_px": 1649,
+  "generated_by": "scripts/stage06e/make_final_figures.py",
+  "script_sha256": "528e9d888073c6c527b86f07e2d5df15182652a31946f2271d191f39caa9644f",
+  "input_hashes": {
+    "results/stage06c/validation_curve.csv": "d6fba7f0b2dc0560db87a619c1e6cf8443b913734fec0a017d43e79f7b584751"
+  },
+  "visual_review": "programmatic image read/shape/finite checks only; no visual-judge acceptance claimed"
+}

@@ -1,0 +1,136 @@
+{
+  "schema": "apc-phase6-materials-manifest-v1",
+  "generated_at_local": "2026-12-18T04:01:53+08:00",
+  "scope": "course-stage summarization of frozen results; no new experiments",
+  "sources": {
+    "phase4_main_per_case": {
+      "path": "results/phase4/runs/phase4_main/per_case.jsonl",
+      "sha256": "1c460b14d5accca9a8656872c8c140220684328ff8fb02db26f83e9336d37ffd"
+    },
+    "phase4_table1_reproduction": {
+      "path": "results/phase4/tables/table1_reproduction.csv",
+      "sha256": "8c3da9efeb4147ebc93518c1b82cc2ce9247cd338345f1cd28a2acc41efd5a04"
+    },
+    "phase4_table1_full_comparison": {
+      "path": "results/phase4/tables/table1_full_comparison.csv",
+      "sha256": "5cfbedac22fe26667140eeaf5c94fd8acb20a40ff331e2a61d7a13bdc19128c8"
+    },
+    "phase4_quality_metrics": {
+      "path": "results/phase4/tables/quality_metrics.csv",
+      "sha256": "c4d7caea6884bff351e5005093e988ec60884580814f4d9b46f51436ffd26d8c"
+    },
+    "phase4_failure_cases": {
+      "path": "results/phase4/tables/failure_cases.csv",
+      "sha256": "51808dae882e1de4901f37830a86f7dcbe5e5812194e8cbb968d484e656d9624"
+    },
+    "phase4_closed_loop_diagnostic": {
+      "path": "results/phase4/raw/phase4_closed_loop_diagnostic.json",
+      "sha256": "742dd4a08880efcc79eb6b6483aaa0cf1fd5d9bfac09c8248eb7f39cc28eab7e"
+    },
+    "phase5_ablation_metrics_summary": {
+      "path": "results/phase5/tables/ablation_full_metrics_summary.csv",
+      "sha256": "54deb95288078746956b51d1d6ae28037cb1dbefb51c1c90d165c21504e4b5ab"
+    },
+    "phase5_ablation_paper": {
+      "path": "results/phase5/tables/ablation_full_paper.csv",
+      "sha256": "48e3e042a9c4e24f69eca37a7e27ecd259e532a4b3d6170b3c3309e8109306a8"
+    },
+    "phase5a_controls_far": {
+      "path": "results/phase5/controls/phase5a_controls_full/analysis/controls_far_summary.json",
+      "sha256": "e62641178cd9e3ea716ecea8b445a420495c17f51f0d791c6a2135028be9c5e4"
+    },
+    "phase5a_controls_gate": {
+      "path": "results/phase5/controls/phase5a_controls_completion_check.json",
+      "sha256": "db77bea5db37b264e581435d3c1e7a628b2f0ea4bbf7889d24b40bfe845bfbb4"
+    },
+    "phase5b_analysis": {
+      "path": "results/phase5b/operating_points/phase5b_operating_points_full/analysis/phase5b_qim_analysis.json",
+      "sha256": "db98d7c78b5aafea6717f6b86e45dda3d19d2a87f79bd338a7d49d1edca32a91"
+    },
+    "phase5b_gate": {
+      "path": "results/phase5b/operating_points/phase5b_operating_points_full/completion_check.json",
+      "sha256": "f74f28770da254963735351306a06f050bb26be64db71c0198e7aa0bf251e20e"
+    },
+    "paper_targets_table1": {
+      "path": "configs/phase4_paper_targets.json",
+      "sha256": "941befacf54d55f4b58bf5fb80af9a1557b7583901d02db81a28faa167b61787"
+    },
+    "phase5b_protocol_frozen": {
+      "path": "configs/phase5b_protocol.json",
+      "sha256": "f38f80e29acd69f18f4c7f5d35a5320541898ac480f5927760838c37f41f5bf8"
+    }
+  },
+  "outputs": {
+    "results/phase6/figures/fig01_qim_delta_vs_pesq.png": {
+      "sha256": "2b6775e923582d249d39eb9dc5ac3bf6cd6a797e7072946d373f66fce2b9318f",
+      "bytes": 134717
+    },
+    "results/phase6/figures/fig01_qim_delta_vs_pesq.svg": {
+      "sha256": "38827f77459df3496c25025396a0d5cb29f1fca0e20383061b9a940671f8d9af",
+      "bytes": 68942
+    },
+    "results/phase6/figures/fig02_qim_delta_vs_rates.png": {
+      "sha256": "6f52f97ad672a65da3de8af704806539edd426258c5211f12fe5173f1856dbe5",
+      "bytes": 176905
+    },
+    "results/phase6/figures/fig02_qim_delta_vs_rates.svg": {
+      "sha256": "bb59092e672d21b9f248f6c117d4234ab16583109541c3cd3ab51a599511e196",
+      "bytes": 94813
+    },
+    "results/phase6/figures/fig03_ablation_delta_pesq.png": {
+      "sha256": "5c9f3ab9e09501f1c280f597e0cfc231f3d5034e0060c16139c202f5a4e66df6",
+      "bytes": 123199
+    },
+    "results/phase6/figures/fig03_ablation_delta_pesq.svg": {
+      "sha256": "dd38e7ecd17a8494b7ab2503cdb1502176430a7448693af6eb322eaa0aa04a56",
+      "bytes": 77268
+    },
+    "results/phase6/tables/failure_summary.json": {
+      "sha256": "a0da83276a602895e95b26d44e7e1fb4051c1f6b1d4a6d187d66ae9b13cc2291",
+      "bytes": 6349
+    },
+    "results/phase6/tables/failure_summary_by_condition.csv": {
+      "sha256": "a5afda331208db632dd39883f550fdc09b6f9d07752d2252495256f0d448b6b1",
+      "bytes": 674
+    },
+    "results/phase6/tables/negative_controls_summary.csv": {
+      "sha256": "f86af14a74b9168973791e6fdc542ca875cadcec48a25a1d3da4ee96107dd1e9",
+      "bytes": 3904
+    },
+    "results/phase6/tables/reproduction_scope_status.csv": {
+      "sha256": "3fece923c20df23f6424fa7167e07c19035520d207b61e5199a43d8cac179c3e",
+      "bytes": 1492
+    },
+    "results/phase6/tables/table1_quality_vs_paper.csv": {
+      "sha256": "a7c29d6cd58c42c8948d6b47c8c68b30879012605b1bee81631cf42f0572fa2f",
+      "bytes": 3584
+    },
+    "results/phase6/tables/table1_verification_rate.csv": {
+      "sha256": "4b8b2d49da841c4a565bb9bd28a5de7517d23d7cf5b8ca9c5838160376772654",
+      "bytes": 2467
+    },
+    "results/phase6/tables/table2_ablation.csv": {
+      "sha256": "e8edc5e4fb993657be55edbaad5d8066f34e08f985189565120a7d03e2a1e778",
+      "bytes": 2849
+    },
+    "results/phase6/tables/table8_qim_operating_points.csv": {
+      "sha256": "eccac2f45b335bdf4b42c9cd0d01598f19e8c5d4e7c2321b82ebf7c12f2931ed",
+      "bytes": 3105
+    }
+  },
+  "status_summary": {
+    "phase5a_controls_engineering": "PASS",
+    "phase5a_controls_security": "PASS",
+    "phase5b_status": "PASS",
+    "phase5b_engineering": "PASS",
+    "phase5b_protocol_status": "FROZEN"
+  },
+  "not_run": {
+    "phase5b_operating_point_controls": "NOT_RUN",
+    "phase5b_nb_profile": "BLOCKED_MISSING_DATA",
+    "table8_18_corpora": "NOT_RUN_PHASE5C_DATA_MISSING",
+    "six_optional_phase5a_configs": "NOT_RUN",
+    "phase5c": "NOT_RUN_PLAN_ONLY",
+    "phase5d": "NOT_RUN_PLAN_ONLY"
+  }
+}

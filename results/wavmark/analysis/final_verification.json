@@ -1,0 +1,58 @@
+{
+  "stage": "06E_reproduction_final_verification",
+  "report_sha256": "8baed3c3a16839c43826da25b947cceedf3a7f2b71093fc13d1c8b0380549592",
+  "final_csv_sha256": "1582cf72fe118637ab5e1a71e0d3ec3922c580cb922f2545a710846a777343e5",
+  "checks": {
+    "report_exists": true,
+    "final_csv_exists": true,
+    "final_csv_rows": 205,
+    "final_csv_scopes": {
+      "formal_segment_reproduction": 145,
+      "long_audio_E03_descriptive": 60
+    },
+    "final_csv_statuses": {
+      "DESCRIPTIVE_ONLY_OFFICIAL_E03_PROVENANCE_GAP": 60,
+      "complete_expected_grid": 132,
+      "incomplete_host_or_metric_availability_complete_cases_only": 13
+    },
+    "all_rows_have_values": true,
+    "report_figure_links": {
+      "../figures/final/fig01_dataset_ber_exact_protocol_B.png": true,
+      "../figures/final/fig02_ten_attack_ber_protocol_B.png": true,
+      "../figures/final/fig03_quality_snr_pesq_protocol_B.png": true,
+      "../figures/final/fig04_training_curriculum_dev.png": true,
+      "../figures/final/fig05_e03_long_audio_ber_exact.png": true,
+      "../figures/final/fig06_e03_long_audio_quality.png": true
+    },
+    "all_report_figure_links_exist": true,
+    "figure_count": 6,
+    "figure_hashes_match": true,
+    "sidecar_hashes_match": true,
+    "image_finite": true,
+    "postchecks": {
+      "B_postcheck.json": {
+        "returncode": 0,
+        "ok": true,
+        "invalid_metric_values": null
+      },
+      "A_postcheck.json": {
+        "returncode": 0,
+        "ok": true,
+        "invalid_metric_values": null
+      },
+      "E03_postcheck.json": {
+        "returncode": 2,
+        "ok": false,
+        "invalid_metric_values": 26
+      }
+    },
+    "segment_grids_complete": true,
+    "derived_A_subset_ok": true,
+    "e03_grids_complete": true,
+    "baseline_checkpoint_sha_matches": true,
+    "historical_scope_unchanged": true,
+    "historical_commands_unchanged": true,
+    "no_h1_or_improvement_claims": true,
+    "all_checks_pass": true
+  }
+}

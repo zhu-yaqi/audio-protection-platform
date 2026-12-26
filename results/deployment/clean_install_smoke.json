@@ -1,0 +1,87 @@
+{
+  "schema": "audio-protection-w6-smoke-v1",
+  "scope": "real HTTP through the installed CPU gateway and both isolated workers; loopback only",
+  "base_url": "http://127.0.0.1:8123",
+  "started_at": "2026-12-25T07:51:07Z",
+  "checks": [
+    {
+      "name": "public_and_protected_routes",
+      "status": "pass",
+      "unauthenticated_api": 401,
+      "docs": 404,
+      "direct_assets": 404
+    },
+    {
+      "name": "admin_login_and_status",
+      "status": "pass",
+      "role": "admin",
+      "models_available": [
+        "official",
+        "wavmark_cv"
+      ]
+    },
+    {
+      "name": "apc_sign_verify_and_failure",
+      "status": "pass",
+      "sign_seconds": 0.359,
+      "verify_seconds": 0.323,
+      "unsigned_check_seconds": 1.061,
+      "signed_verified": true,
+      "unsigned_verified": false,
+      "unsigned_error_type": "SIGNATURE_INVALID"
+    },
+    {
+      "name": "wavmark_official_and_cv_roundtrip",
+      "status": "pass",
+      "models": {
+        "official": {
+          "encode_seconds": 10.619,
+          "decode_seconds": 7.092,
+          "ber_percent": 0.0,
+          "exact_match": true,
+          "decode_status": "ok",
+          "watermark_detected": true,
+          "encoded_segments": 7,
+          "skipped_segments": 0,
+          "tail_seconds": 0.32,
+          "snr_db": 33.9458,
+          "pesq": 4.0079,
+          "result_json_contains_private_path": false
+        },
+        "wavmark_cv": {
+          "encode_seconds": 10.87,
+          "decode_seconds": 6.665,
+          "ber_percent": 0.0,
+          "exact_match": true,
+          "decode_status": "ok",
+          "watermark_detected": true,
+          "encoded_segments": 6,
+          "skipped_segments": 1,
+          "tail_seconds": 0.32,
+          "snr_db": 26.6496,
+          "pesq": 2.3195,
+          "result_json_contains_private_path": false
+        }
+      }
+    },
+    {
+      "name": "cases_and_protected_assets",
+      "status": "pass",
+      "case_sources": 22,
+      "case_image_bytes": 128502,
+      "sample_audio_bytes": 256684
+    },
+    {
+      "name": "teacher_role_and_logout",
+      "status": "pass",
+      "role": "teacher",
+      "access": "ok",
+      "artifact_after_logout": 401
+    }
+  ],
+  "services_started_by_this_script": false,
+  "algorithm_roundtrip_status": "exact",
+  "status": "pass",
+  "elapsed_seconds": 37.39,
+  "finished_at": "2026-12-25T07:51:45Z"
+}

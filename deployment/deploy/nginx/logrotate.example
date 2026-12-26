@@ -1,0 +1,28 @@
+# Optional standalone cloud_manage start log; use journald limits for systemd mode.
+/opt/audio-platform/deployment/.runtime/logs/cloud-gateway.log {
+    su audioplatform audioplatform
+    daily
+    rotate 7
+    size 20M
+    missingok
+    notifempty
+    compress
+    copytruncate
+}
+
+/var/log/nginx/unified-platform.*.log {
+    daily
+    rotate 7
+    size 20M
+    missingok
+    notifempty
+    compress
+    delaycompress
+    create 0640 www-data adm
+    sharedscripts
+    postrotate
+        if [ -f /run/nginx.pid ]; then
+            kill -USR1 "$(cat /run/nginx.pid)"
+        fi
+    endscript
+}

@@ -1,0 +1,304 @@
+{
+  "schema": "audio-protection-cloud-w4-acceptance-summary-v1",
+  "recorded_date": "2026-12-25",
+  "evidence_level": "user_reported_screenshot_observations; external_visual_review_reported; workspace_files_pending",
+  "scope": "W4 cloud deployment on Huawei Cloud ECS; separate from W4 local synthetic bundle smoke and W6.1 local release acceptance",
+  "agent_connected_to_ecs": false,
+  "screenshot_files_received_in_workspace": false,
+  "visual_review_performed": false,
+  "external_image_review": {
+    "reported_by_user": true,
+    "description": "User reports real cloud screenshots were provided to and viewed by an image-capable ChatGPT in a separate conversation; this workspace and agent did not receive the image files and did not independently verify or visually review them."
+  },
+  "cloud_environment": {
+    "source": "user_provided",
+    "provider": "Huawei Cloud",
+    "region": "华北-北京四",
+    "instance_name": "audio-protection-ecs",
+    "resources": {
+      "vcpu": 4,
+      "ram_gib": 8,
+      "system_disk_gib": 80
+    },
+    "os": "Ubuntu 22.04.5 LTS",
+    "instance_state_reported": "running",
+    "purchase": {
+      "amount_cny": 387,
+      "voucher_deduction": true,
+      "note": "User-confirmed previously; no sanitized billing screenshot verified by assistant"
+    },
+    "runtime_user": "audioapp",
+    "deployment_dir": "/opt/audio-platform/release",
+    "python_versions": [
+      "3.11.9",
+      "3.10.22"
+    ],
+    "service_listen": "127.0.0.1:8000",
+    "windows_browser_access": "http://127.0.0.1:18000 via SSH local port forwarding",
+    "health": {
+      "status": "ok",
+      "service": "unified-audio-content-protection"
+    },
+    "observed_resources": {
+      "os_reported_memory_gib": 7.4,
+      "available_memory_gib": 6.7,
+      "root_free_space_gib": 66
+    },
+    "venvs": [
+      "/opt/audio-platform/release/deployment/.venv",
+      "/opt/audio-platform/release/APC/.venv",
+      "/opt/audio-platform/release/WavMark/.venv"
+    ],
+    "historical_failed_environment": {
+      "path": "/opt/audio-platform/release/WavMark/.venv.failed-20261221_151651",
+      "handling": "left untouched; not required for current release"
+    },
+    "systemd": {
+      "observed_units": [
+        "ces-uniagent.service"
+      ],
+      "observation": "Huawei Cloud monitoring agent only; no matching application service found",
+      "application_autostart_verified": false
+    },
+    "access_and_network": {
+      "public_domain": "未采用/未核实",
+      "icp_filing": "未办理；课程老师明确说明本次课程验收不要求处理备案（用户提供）",
+      "tls": "未采用（当前为 SSH 隧道访问）",
+      "nginx": "未核实",
+      "public_http": "未使用（当前为 SSH 隧道访问）"
+    },
+    "cpu_torch_version": "待用户提供实际终端截图后确认；W4/W6 锁文件均要求 torch==2.5.1+cpu"
+  },
+  "algorithm_results": {
+    "source": "user-provided 2026-12-25 browser screenshot observations transcribed in W6.2 request; actual image files not present in workspace",
+    "apc_sign": {
+      "elapsed_ms": 299,
+      "verified": true,
+      "signature_status": "valid",
+      "reason": "ok",
+      "channel": "phase",
+      "profile": "wb",
+      "path": "header",
+      "rs_corrected": 0,
+      "payload_bits": 1056,
+      "candidates_tried": 1,
+      "rs_passes": 1,
+      "sig_checks": 1,
+      "message_length_bytes": 36,
+      "extracted_message": "APC 课程演示：内容签名 2026"
+    },
+    "apc_verify_valid": {
+      "elapsed_ms": 212,
+      "verified": true,
+      "signature_status": "valid",
+      "message_extracted": true,
+      "ed25519_public_key_verification": "passed"
+    },
+    "apc_verify_failed": {
+      "elapsed_ms": 1760,
+      "verified": false,
+      "signature_status": "not_checked",
+      "error_type": "RS_DECODE_FAILED",
+      "message_extracted": false,
+      "detail": "no candidate passed RS decoding (320 tried)",
+      "interpretation": "Reed-Solomon watermark decode failure before signature verification; must not be described as SIGNATURE_INVALID or Ed25519 mismatch"
+    },
+    "wavmark_official": {
+      "audio_duration_seconds": 8.02,
+      "sample_rate": 16000,
+      "channels": 1,
+      "output_format": "PCM16 WAV",
+      "embed_and_roundtrip_seconds": 6.92,
+      "ber_percent": 0.0,
+      "bit_errors": 0,
+      "bit_count": 32,
+      "exact_rate_percent": 100.0,
+      "snr_db": 33.95,
+      "pesq": 4.643,
+      "pesq_label": "PESQ-WB raw MOS",
+      "roundtrip_exact_recovery": true
+    },
+    "wavmark_cv_step_69350": {
+      "audio_duration_seconds": 8.02,
+      "sample_rate": 16000,
+      "channels": 1,
+      "output_format": "PCM16 WAV",
+      "embed_and_roundtrip_seconds": 17.48,
+      "ber_percent": 46.88,
+      "bit_errors": 15,
+      "bit_count": 32,
+      "exact_rate_percent": 0.0,
+      "snr_db": 35.40,
+      "pesq": 4.637,
+      "pesq_label": "PESQ-WB raw MOS",
+      "best_pattern_similarity": 0.5,
+      "detection_threshold": 0.8,
+      "watermark_detected": false,
+      "decode_status_expected": "low_confidence",
+      "embedding_completed": true,
+      "roundtrip_exact_recovery": false,
+      "interpretation": "Real failed closed-loop recovery; retained as evidence, not hidden or converted to success"
+    },
+    "cases_page": {
+      "opened_successfully": true,
+      "apc_phase4_pcm16_main_experiment": {
+        "librispeech_10s_clips": 1905,
+        "conditions": 8,
+        "total_cases": 15240,
+        "verified": 15180,
+        "positive_failures_in_denominator": 60,
+        "identity_verified": 1902,
+        "identity_verified_denominator": 1905,
+        "identity_rate_percent": 99.84,
+        "stage_status": "CONDITIONAL_PASS"
+      },
+      "note": "Historical experiment data displayed by the page; not re-executed during the cloud visit. E03 Official provenance gap remains."
+    }
+  },
+  "screenshot_archive": {
+    "status": "pending",
+    "expected_directory": "docs/images/cloud-w4/",
+    "received_files": [],
+    "visual_review": "not_performed_in_workspace_no_image_files; user reports separate image-capable ChatGPT viewing",
+    "external_visual_review_reported": "User states real screenshots were viewed in another ChatGPT conversation; files not received here",
+    "expected_files": [
+      "01_ecs_console.png",
+      "02_ssh_login.png",
+      "03_platform_home.png",
+      "04_apc_sign.png",
+      "05_apc_verify_valid.png",
+      "06_apc_verify_failed.png",
+      "07_wavmark_official.png",
+      "08_wavmark_cv_failed.png",
+      "09_real_cases.png",
+      "10_system_python.png",
+      "11_health_and_service.png",
+      "12_cpu_torch.png",
+      "13_service_status.png"
+    ],
+    "missing_files_note": "12_cpu_torch.png and 13_service_status.png depend on what the user actually provides; never fabricate missing images",
+    "sanitization_required": [
+      "公网 IP",
+      "内网 IP",
+      "实例 ID",
+      "云账号标识",
+      "历史登录来源 IP",
+      "本地密钥路径",
+      "其他敏感信息"
+    ],
+    "preserve_metrics_note": "Keep real success/failure values and statuses; do not edit algorithm results or percentages"
+  },
+  "w4_local_synthetic_smoke_reference": {
+    "source": "docs/deployment/cloud_preparation_smoke.json (old workspace, not part of release)",
+    "sample_file": "W4 cloud bundle synthetic CC0 demo",
+    "sample_sha256": "3cdddb3547b0daf4c6ce9ac2c2d99aeb7349075562afc7115de23ec3322f44df",
+    "sample_bytes": 256684,
+    "official": {
+      "ber_percent": 3.125,
+      "exact_match": false,
+      "snr_db": 33.9951,
+      "pesq": 4.6433
+    },
+    "wavmark_cv": {
+      "ber_percent": 50.0,
+      "exact_match": false,
+      "decode_status": "low_confidence",
+      "snr_db": 35.5621,
+      "pesq": 4.6357
+    }
+  },
+  "w6_local_reference": {
+    "source": "results/deployment/w61_http_smoke.json",
+    "sample_file": "LibriSpeech CC BY 4.0 derivative",
+    "sample_sha256": "ee68fad899d67983740b9c3b83ea01b0eefb7d400ca2f99c8365a40a2d0e368c",
+    "sample_bytes": 256684,
+    "official": {
+      "ber_percent": 0.0,
+      "exact_match": true,
+      "snr_db": 33.9458,
+      "pesq": 4.0079
+    },
+    "wavmark_cv": {
+      "ber_percent": 0.0,
+      "exact_match": true,
+      "snr_db": 26.6496,
+      "pesq": 2.3195,
+      "encoded_segments": 6,
+      "skipped_segments": 1
+    }
+  },
+  "difference_analysis": {
+    "analysis_basis": "Read-only comparison of W4 cloud bundle manifest/config/source, W4 local synthetic smoke records, and W6 release files; no algorithms, weights, thresholds, or cloud services were modified",
+    "sample_audio": {
+      "w4_cloud_exact_file": "未确认：工作区没有云端上传音频 SHA256 或截图文件",
+      "w4_bundle_shipped_sample": {
+        "sha256": "3cdddb3547b0daf4c6ce9ac2c2d99aeb7349075562afc7115de23ec3322f44df",
+        "origin": "W4 build_cloud_bundle.py deterministic synthetic CC0 demo (triangle harmonics + fixed-seed noise)",
+        "duration_seconds": 8.02,
+        "sample_rate": 16000,
+        "channels": 1,
+        "bytes": 256684
+      },
+      "w6_release_sample": {
+        "sha256": "ee68fad899d67983740b9c3b83ea01b0eefb7d400ca2f99c8365a40a2d0e368c",
+        "origin": "derived from LibriSpeech CC BY 4.0 0000_librispeech_5639-40744-0030.wav by resampling to 16 kHz mono and cropping to 8.02 s",
+        "duration_seconds": 8.02,
+        "sample_rate": 16000,
+        "channels": 1,
+        "bytes": 256684
+      },
+      "finding": "W4 and W6 shipped demo files have different SHA256 and different origins despite identical duration/rate/channel/byte counts. Cloud PESQ values (4.643 / 4.637) closely match W4 local synthetic smoke PESQ values (4.6433 / 4.6357), supporting use of the W4 synthetic sample; exact cloud audio hash remains unconfirmed without received screenshot/audio."
+    },
+    "input_message": {
+      "w4_bundle_smoke_constant": "11001010110100101101001011010010",
+      "w4_frontend_default": "11001010110100101101001011010010",
+      "w6_smoke_constant": "11001010110100101101001011010010",
+      "w6_frontend_default": "11001010110100101101001011010010",
+      "finding": "Code defaults and smoke constants are identical, but the actual 32-bit message in the cloud browser run cannot be verified without the screenshot image."
+    },
+    "weights_and_model_config": {
+      "official_checkpoint_sha256_w4_and_w6": "7a3d873d115c2c644685fb4cf109bdb299718296b88c871d3cf1c8e4cbc13144",
+      "cv_checkpoint_sha256_w4_and_w6": "6619237d34f086bb6f36599b2c58559d9d79bc99e9752423f3c4e7b5513e0249",
+      "cv_step_w4_and_w6": 69350,
+      "detection_threshold_w4_and_w6": 0.8,
+      "finding": "W4 bundle manifest and W6 release config pin identical checkpoint hashes and step 69350. Cloud runtime checkpoint hashes were not independently recomputed from provided text."
+    },
+    "embedding_decode_and_quantization": {
+      "wavmark_worker_sha256_w4_and_w6": "9b05d0820c55a73aeef8eabc705f6f06ca768fb555d04404d6c0fb2836531092",
+      "key_wavmark_source_hashes_equal": true,
+      "protocol": "10-bit pattern + 22-bit payload; 1 s EUL=16000; guard=1600; snr_min=20 dB; max_snr=38 dB; repeat_rule=paper_gt; max_extra_encodes=10",
+      "preprocessing": "same worker code: 16 kHz mono, soundfile/ffmpeg fallback, PCM16 output, peak clipping, bounded grid/offset decode",
+      "finding": "No code/config difference found in embedding strength, threshold, preprocessing, quantization, or decode flow between W4 bundle and W6 release. Differences cannot be attributed to a changed algorithm or threshold."
+    },
+    "pesq": {
+      "metrics_source_sha256_w4_and_w6": "7b1bca844582102378f7501dabf0619ee784b7e635eb8e126c7885743d784d7b",
+      "lockfile_sha256_w4_and_w6": "ec2f0bd5222591b95a3f9c0cb4120c7d32e9ba77b445e7a7da109e62bdc5196c",
+      "pesq_package_version_in_lock": "0.0.4",
+      "torch_version_in_lock": "2.5.1+cpu",
+      "call": "pesq.pesq(16000, reference, degraded, 'wb') returning raw MOS",
+      "ui_label": "PESQ-WB raw MOS",
+      "finding": "PESQ implementation, sampling rate, mode, and label are identical in W4 bundle and W6 release. Cloud installed package versions and CPU torch version remain unverified pending screenshots."
+    },
+    "identified_differences": [
+      "Demo audio content/SHA256 (W4 synthetic CC0 vs W6 LibriSpeech CC BY 4.0 derivative)",
+      "W4 cloud run is W4 package; W6.1 local run is W6 release, though their WavMark inference worker/metrics/config pins are identical",
+      "Cloud actual CPU PyTorch version and runtime checkpoint hashes are not independently visible in provided text"
+    ],
+    "conclusion": {
+      "status": "partially_determined",
+      "confirmed": "The only identified material input difference is the demo audio file; W4 local synthetic smoke independently reproduced low-confidence CV failure (BER 50%). Cloud PESQ values match W4 synthetic smoke PESQ values, strongly supporting sample difference as a major cause.",
+      "not_fully_determined": "Exact cloud audio SHA256, actual input message, cloud CPU/PyTorch version, and cloud checkpoint hashes cannot be proven without the sanitized screenshot files (and ideally the uploaded audio). Official BER (0% cloud vs 3.125% W4 local synthetic) and CV BER (46.88% vs 50%) also differ slightly, consistent with a different message and/or CPU numeric differences, but this is not proven.",
+      "not_caused_by": "No evidence of changed algorithm, changed WavMark-CV weights, changed detection threshold, or changed PESQ definition; all compared files/config hashes are identical."
+    }
+  },
+  "unverified_or_pending": [
+    "Actual W4 cloud screenshot image files are not present in workspace; user reports separate image-capable ChatGPT viewing, but this workspace performed no visual review/OCR/hash verification",
+    "Cloud CPU PyTorch version screenshot pending",
+    "Cloud actual uploaded sample SHA256 and actual 32-bit input message not shown",
+    "Cloud runtime checkpoint SHA256 not independently recomputed",
+    "Domain/TLS/Nginx/public HTTP not used/verified; ICP not processed per course teacher",
+    "Application systemd autostart not configured/verified; only ces-uniagent.service observed",
+    "W6 release not deployed to ECS; W6.9 remote GitHub clone acceptance not executed",
+    "Single-run cloud observation, not statistical performance comparison"
+  ]
+}

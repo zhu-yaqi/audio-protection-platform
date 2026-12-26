@@ -1,0 +1,85 @@
+{
+  "status": "HISTORICAL_PASS",
+  "scope": "W1-W2 local Firefox headless baseline; not final W6 acceptance",
+  "browser": {
+    "browserName": "firefox",
+    "browserVersion": "162.0",
+    "platformName": "linux",
+    "moz:headless": true,
+    "moz:geckodriverVersion": "0.37.1"
+  },
+  "duration_seconds": 35.2,
+  "steps": [
+    {
+      "step": "login page rendered, app hidden, no registration form",
+      "t": 0.58,
+      "status": "pass"
+    },
+    {
+      "step": "admin login, home status and architecture overview",
+      "t": 2.68,
+      "status": "pass"
+    },
+    {
+      "step": "APC sign through real API; 2 audio players, 3 rendered charts",
+      "t": 5.28,
+      "status": "pass"
+    },
+    {
+      "step": "APC verify success using freshly generated watermarked audio",
+      "t": 6.76,
+      "status": "pass"
+    },
+    {
+      "step": "APC verify failure path (unsigned original) with explicit error type",
+      "t": 9.07,
+      "status": "pass"
+    },
+    {
+      "step": "WavMark Official encode via real API; BER 0.00%, Exact Rate 100.0%, 3 charts",
+      "t": 23.62,
+      "status": "pass"
+    },
+    {
+      "step": "WavMark Official decode of downloaded watermark; exact match and charts",
+      "t": 30.64,
+      "status": "pass"
+    },
+    {
+      "step": "cases page renders real APC/WavMark data tables and 8 loaded figures",
+      "t": 32.96,
+      "status": "pass"
+    },
+    {
+      "step": "teacher role login from GUI and home status",
+      "t": 34.49,
+      "status": "pass"
+    },
+    {
+      "step": "logout returns to login view",
+      "t": 35.2,
+      "status": "pass"
+    }
+  ],
+  "screenshots": [
+    "docs/images/01_login.png",
+    "docs/images/02_home.png",
+    "docs/images/03_apc_sign_result.png",
+    "docs/images/04_apc_charts.png",
+    "docs/images/05_apc_verify_success.png",
+    "docs/images/06_apc_verify_failure.png",
+    "docs/images/07_wavmark_encode_result.png",
+    "docs/images/08_wavmark_charts.png",
+    "docs/images/09_wavmark_decode_result.png",
+    "docs/images/10_cases_apc.png",
+    "docs/images/11_cases_wavmark.png",
+    "docs/images/12_cases_figures.png",
+    "docs/images/13_teacher_home.png",
+    "docs/images/14_logged_out.png"
+  ],
+  "limitations": [
+    "Official GUI only; CV GUI not covered in this historical run",
+    "Not cloud evidence; original sample audio differs from W6 LibriSpeech samples",
+    "Download links checked in baseline; browser file saving not verified"
+  ]
+}

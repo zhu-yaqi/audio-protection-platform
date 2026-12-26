@@ -1,0 +1,223 @@
+{
+  "schema": "apc-phase6-failure-summary-v1",
+  "generated_at_local": "2026-12-18T04:01:52+08:00",
+  "pcm16_baseline": {
+    "failed_rows": 60,
+    "failed_clips": 36,
+    "by_condition": {
+      "identity": 3,
+      "mp3_128": 4,
+      "ogg_128": 36,
+      "flac": 3,
+      "resample_16k_roundtrip": 4,
+      "tail_zero_10pct": 3,
+      "tail_zero_20pct": 3,
+      "lowpass_8k_butterworth4_zerophase": 4
+    },
+    "closed_loop_failed_clip_ids": [
+      "ls_121-121726-w0001",
+      "ls_121-121726-w0003",
+      "ls_121-127105-w0017"
+    ]
+  },
+  "phase5a_core": {
+    "total_failed_rows": 569,
+    "persistent_baseline_failures_all5": 44,
+    "persistent_baseline_keys_all5_sample": [
+      [
+        "ls_121-121726-w0001",
+        "flac"
+      ],
+      [
+        "ls_121-121726-w0001",
+        "identity"
+      ],
+      [
+        "ls_121-121726-w0001",
+        "lowpass_8k_butterworth4_zerophase"
+      ],
+      [
+        "ls_121-121726-w0001",
+        "mp3_128"
+      ],
+      [
+        "ls_121-121726-w0001",
+        "ogg_128"
+      ],
+      [
+        "ls_121-121726-w0001",
+        "resample_16k_roundtrip"
+      ],
+      [
+        "ls_121-121726-w0001",
+        "tail_zero_10pct"
+      ],
+      [
+        "ls_121-121726-w0001",
+        "tail_zero_20pct"
+      ],
+      [
+        "ls_121-121726-w0002",
+        "lowpass_8k_butterworth4_zerophase"
+      ],
+      [
+        "ls_121-121726-w0002",
+        "mp3_128"
+      ]
+    ],
+    "by_config": {
+      "phase_frames8": 53,
+      "tail_zero": 60,
+      "header_only": 181,
+      "erasure0": 104,
+      "legacy_four": 171
+    }
+  },
+  "phase5b": {
+    "by_point": {
+      "delta_0.9": {
+        "rows": 15240,
+        "verified": 15168,
+        "failures": 72,
+        "execution_errors": 0,
+        "metric_errors": 0
+      },
+      "delta_0.8": {
+        "rows": 15240,
+        "verified": 15167,
+        "failures": 73,
+        "execution_errors": 0,
+        "metric_errors": 0
+      },
+      "delta_0.7": {
+        "rows": 15240,
+        "verified": 15149,
+        "failures": 91,
+        "execution_errors": 0,
+        "metric_errors": 0
+      },
+      "delta_0.6": {
+        "rows": 15240,
+        "verified": 15131,
+        "failures": 109,
+        "execution_errors": 0,
+        "metric_errors": 0
+      },
+      "delta_0.5": {
+        "rows": 15240,
+        "verified": 15113,
+        "failures": 127,
+        "execution_errors": 0,
+        "metric_errors": 0
+      }
+    },
+    "total_failures": 472
+  },
+  "closed_loop_diagnostic": [
+    {
+      "clip_id": "ls_121-121726-w0001",
+      "sample_rate": 44100,
+      "n_samples": 441000,
+      "original_rms": 0.056227752426149795,
+      "original_peak": 1.0,
+      "full_scale_samples": 3,
+      "sign_domain_verified": true,
+      "sign_domain_reason": "ok",
+      "sign_domain_channel": "magnitude",
+      "sign_domain_path": "header",
+      "pcm16_verified": false,
+      "pcm16_reason": "no candidate passed RS decoding (460 tried)",
+      "pcm16_channel": null,
+      "pcm16_path": null,
+      "quantization_changed_samples": 360627,
+      "quantization_max_abs_change_float_units": 0.020155611894053127,
+      "quantization_new_full_scale_samples": 2,
+      "cached_wav_verified": false,
+      "cached_wav_reason": "no candidate passed RS decoding (460 tried)"
+    },
+    {
+      "clip_id": "ls_121-121726-w0003",
+      "sample_rate": 44100,
+      "n_samples": 441000,
+      "original_rms": 0.054137564797687325,
+      "original_peak": 0.718505859375,
+      "full_scale_samples": 0,
+      "sign_domain_verified": true,
+      "sign_domain_reason": "ok",
+      "sign_domain_channel": "magnitude",
+      "sign_domain_path": "header",
+      "pcm16_verified": false,
+      "pcm16_reason": "no candidate passed RS decoding (460 tried)",
+      "pcm16_channel": null,
+      "pcm16_path": null,
+      "quantization_changed_samples": 324141,
+      "quantization_max_abs_change_float_units": 1.5258777078239194e-05,
+      "quantization_new_full_scale_samples": 0,
+      "cached_wav_verified": false,
+      "cached_wav_reason": "no candidate passed RS decoding (460 tried)"
+    },
+    {
+      "clip_id": "ls_121-127105-w0017",
+      "sample_rate": 44100,
+      "n_samples": 441000,
+      "original_rms": 0.04720826864339347,
+      "original_peak": 0.44000244140625,
+      "full_scale_samples": 0,
+      "sign_domain_verified": true,
+      "sign_domain_reason": "ok",
+      "sign_domain_channel": "magnitude",
+      "sign_domain_path": "header",
+      "pcm16_verified": false,
+      "pcm16_reason": "no candidate passed RS decoding (460 tried)",
+      "pcm16_channel": null,
+      "pcm16_path": null,
+      "quantization_changed_samples": 368885,
+      "quantization_max_abs_change_float_units": 1.5258763738590364e-05,
+      "quantization_new_full_scale_samples": 0,
+      "cached_wav_verified": false,
+      "cached_wav_reason": "no candidate passed RS decoding (460 tried)"
+    },
+    {
+      "clip_id": "ls_1089-134686-w0000",
+      "sample_rate": 44100,
+      "n_samples": 441000,
+      "original_rms": 0.04763611956652288,
+      "original_peak": 0.657867431640625,
+      "full_scale_samples": 0,
+      "sign_domain_verified": true,
+      "sign_domain_reason": "ok",
+      "sign_domain_channel": "phase",
+      "sign_domain_path": "header",
+      "pcm16_verified": true,
+      "pcm16_reason": "ok",
+      "pcm16_channel": "phase",
+      "pcm16_path": "header",
+      "quantization_changed_samples": 423665,
+      "quantization_max_abs_change_float_units": 1.5258780601649924e-05,
+      "quantization_new_full_scale_samples": 0,
+      "cached_wav_verified": true,
+      "cached_wav_reason": "ok"
+    },
+    {
+      "clip_id": "ls_121-121726-w0002",
+      "sample_rate": 44100,
+      "n_samples": 441000,
+      "original_rms": 0.05031366411994187,
+      "original_peak": 0.812347412109375,
+      "full_scale_samples": 0,
+      "sign_domain_verified": true,
+      "sign_domain_reason": "ok",
+      "sign_domain_channel": "magnitude",
+      "sign_domain_path": "header",
+      "pcm16_verified": true,
+      "pcm16_reason": "ok",
+      "pcm16_channel": "magnitude",
+      "pcm16_path": "header",
+      "quantization_changed_samples": 350438,
+      "quantization_max_abs_change_float_units": 1.525865191218112e-05,
+      "quantization_new_full_scale_samples": 0,
+      "cached_wav_verified": true,
+      "cached_wav_reason": "ok"
+    }
+  ]
+}

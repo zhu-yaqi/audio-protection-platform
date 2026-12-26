@@ -1,0 +1,48 @@
+{
+  "stage": "06E reproduction figures",
+  "scope": "file-only plots of audited real results; no evaluation/inference",
+  "figures": [
+    {
+      "figure": "figures/final/fig01_dataset_ber_exact_protocol_B.png",
+      "sha256": "18e9e5b6316abb4e6183bdefe3864b414afb60122b3fc65773f09b486c76c69a",
+      "width_px": 2271,
+      "height_px": 1012,
+      "sidecar": "figures/final/fig01_dataset_ber_exact_protocol_B.png.provenance.json"
+    },
+    {
+      "figure": "figures/final/fig02_ten_attack_ber_protocol_B.png",
+      "sha256": "72ded8d15eec31123425e206d4585d783040d5987f259bc35e09b9f635d42512",
+      "width_px": 2828,
+      "height_px": 1018,
+      "sidecar": "figures/final/fig02_ten_attack_ber_protocol_B.png.provenance.json"
+    },
+    {
+      "figure": "figures/final/fig03_quality_snr_pesq_protocol_B.png",
+      "sha256": "ffc5c090085ddc1638fff8ef697f8ccf9f66d5d48b799caf0968eb3a21992e7d",
+      "width_px": 3319,
+      "height_px": 990,
+      "sidecar": "figures/final/fig03_quality_snr_pesq_protocol_B.png.provenance.json"
+    },
+    {
+      "figure": "figures/final/fig04_training_curriculum_dev.png",
+      "sha256": "dec901d21aa0c0eed417942506815a3574cdaa2b0c7d71ec17957e6e0aac1a4b",
+      "width_px": 3769,
+      "height_px": 1649,
+      "sidecar": "figures/final/fig04_training_curriculum_dev.png.provenance.json"
+    },
+    {
+      "figure": "figures/final/fig05_e03_long_audio_ber_exact.png",
+      "sha256": "821d317daee8f7d2d358ec4bee5819e9b42ed9d9ba8ee715eb91fa3d02d0c4cb",
+      "width_px": 3003,
+      "height_px": 1509,
+      "sidecar": "figures/final/fig05_e03_long_audio_ber_exact.png.provenance.json"
+    },
+    {
+      "figure": "figures/final/fig06_e03_long_audio_quality.png",
+      "sha256": "814ac2044058fe11662639a811495c4dd07877be90f353b85c71b46d579c80a0",
+      "width_px": 3334,
+      "height_px": 991,
+      "sidecar": "figures/final/fig06_e03_long_audio_quality.png.provenance.json"
+    }
+  ]
+}

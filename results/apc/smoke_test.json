@@ -1,0 +1,187 @@
+{
+  "generated_at_local": "2026-12-06T16:07:11.806529+08:00",
+  "generated_at_utc": "2026-12-06T08:07:13.428105+00:00",
+  "script": "scripts/phase1_smoke_test.py",
+  "upstream": {
+    "path": "upstream/apcaw-python",
+    "commit": "7b06a77d452d714adb876d51e32f266c76893bc4",
+    "apcaw_version": "1.0.0"
+  },
+  "input": {
+    "source": "upstream/apcaw-python/tests/media/0001_librispeech_8555-284447-0010.wav",
+    "source_format": {
+      "path": "upstream/apcaw-python/tests/media/0001_librispeech_8555-284447-0010.wav",
+      "frames": 441000,
+      "sample_rate": 44100,
+      "channels": 1,
+      "subtype": "PCM_16",
+      "format": "WAV",
+      "duration_s": 10.0
+    },
+    "copied_to": "results/phase1/original.wav",
+    "samples": 441000,
+    "sample_rate": 44100,
+    "bit_depth": 16,
+    "channels": 1,
+    "duration_s": 10.0,
+    "sha256_source": "68ae814ef20a571b37843bd5501f5bdf1b25da80f5d64bb8c9afc9cac9adc219",
+    "sha256_original_wav": "68ae814ef20a571b37843bd5501f5bdf1b25da80f5d64bb8c9afc9cac9adc219",
+    "source_clipped_samples": 0
+  },
+  "configuration": {
+    "profile": "wb",
+    "options": {
+      "phase_frames": 1,
+      "verifier": "search",
+      "tail": "passthrough",
+      "erasure_tau": 1e-06,
+      "seed": null,
+      "max_msg_len": 159,
+      "options_class": "Options()"
+    },
+    "message": "Hello APC",
+    "message_bytes": 9,
+    "is_paper_v3_main_configuration": true,
+    "configuration_note": "Options() is the v1 default and, per docs/upstream_audit.md, the paper v3 main-experiment configuration. Options.legacy() corresponds to the ablation's 'original defaults', not to the main paper results."
+  },
+  "keys": {
+    "public_key_hex": "d4324c00ffbe3d3eef80122524a6ba63c82ab2df9eaf02224a19fec4568e275a",
+    "wrong_public_key_hex": "d9788bdc1bbcc8ed1bb21aa059a50a57bc2c61bbc65424199ce02d7960ae7052",
+    "private_key_persisted": false,
+    "private_key_note": "Experiment-specific Ed25519 seed kept in memory only; never written or printed."
+  },
+  "outputs": {
+    "original_wav": "results/phase1/original.wav",
+    "watermarked_wav": "results/phase1/watermarked.wav",
+    "watermarked_format": {
+      "path": "results/phase1/watermarked.wav",
+      "frames": 441000,
+      "sample_rate": 44100,
+      "channels": 1,
+      "subtype": "PCM_16",
+      "format": "WAV",
+      "duration_s": 10.0
+    },
+    "sha256_watermarked_wav": "ee180846a63aa0c44148edb2e2951caeeb5a26986299b7e40a13ae5ee74b6b9e"
+  },
+  "measurements": {
+    "embed": {
+      "runs": 5,
+      "median_s": 0.02765411976724863,
+      "min_s": 0.024020839016884565,
+      "max_s": 0.04182116407901049,
+      "all_s": [
+        0.04182116407901049,
+        0.02765411976724863,
+        0.029304505325853825,
+        0.024020839016884565,
+        0.025796825997531414
+      ]
+    },
+    "verify_correct_key_watermarked": {
+      "runs": 5,
+      "median_s": 0.005832590162754059,
+      "min_s": 0.005482478067278862,
+      "max_s": 0.007325031794607639,
+      "all_s": [
+        0.007325031794607639,
+        0.0058899917639791965,
+        0.005832590162754059,
+        0.005513214971870184,
+        0.005482478067278862
+      ]
+    },
+    "verify_wrong_key_watermarked": {
+      "runs": 1,
+      "median_s": 0.6931858551688492,
+      "min_s": 0.6931858551688492,
+      "max_s": 0.6931858551688492,
+      "all_s": [
+        0.6931858551688492
+      ]
+    },
+    "verify_correct_key_original": {
+      "runs": 1,
+      "median_s": 0.7137678521685302,
+      "min_s": 0.7137678521685302,
+      "max_s": 0.7137678521685302,
+      "all_s": [
+        0.7137678521685302
+      ]
+    },
+    "snr_db_pcm16": 26.92905333199162,
+    "snr_db_float_before_quantization": 26.929038694022687,
+    "snr_definition": "10*log10(sum(x^2)/sum((x-y)^2)), full clip, original vs watermarked",
+    "clipping": {
+      "samples_clipped_by_quantizer": 0,
+      "output_samples_at_full_scale": 0,
+      "source_samples_at_full_scale": 0
+    },
+    "checks": {
+      "length_preserved": true,
+      "sample_rate_preserved": true,
+      "mono_output": true,
+      "original_samples": 441000,
+      "watermarked_samples": 441000,
+      "sample_rate": 44100
+    }
+  },
+  "cases": [
+    {
+      "name": "correct_key_watermarked",
+      "expected_verified": true,
+      "actual_verified": true,
+      "expectation_met": true,
+      "expected_message": "Hello APC",
+      "actual_message": "Hello APC",
+      "message_match": true,
+      "channel": "phase",
+      "profile": "wb",
+      "path": "header",
+      "rs_corrected": 0,
+      "payload_bits": 840,
+      "candidates_tried": 1,
+      "rs_passes": 1,
+      "sig_checks": 1,
+      "reason": "ok"
+    },
+    {
+      "name": "wrong_key_watermarked",
+      "expected_verified": false,
+      "actual_verified": false,
+      "expectation_met": true,
+      "expected_message": null,
+      "actual_message": null,
+      "message_match": null,
+      "channel": null,
+      "profile": null,
+      "path": null,
+      "rs_corrected": null,
+      "payload_bits": null,
+      "candidates_tried": 320,
+      "rs_passes": 0,
+      "sig_checks": 0,
+      "reason": "no candidate passed RS decoding (320 tried)"
+    },
+    {
+      "name": "correct_key_original",
+      "expected_verified": false,
+      "actual_verified": false,
+      "expectation_met": true,
+      "expected_message": null,
+      "actual_message": null,
+      "message_match": null,
+      "channel": null,
+      "profile": null,
+      "path": null,
+      "rs_corrected": null,
+      "payload_bits": null,
+      "candidates_tried": 320,
+      "rs_passes": 57,
+      "sig_checks": 1,
+      "reason": "signature invalid (1 candidate(s) passed RS with a consistent length; none verified under this public key)"
+    }
+  ],
+  "expectations_met": true,
+  "scope_statement": "This smoke test validates the official API end to end on one 10 s clip. Passing it does not reproduce the paper's 1,905-clip benchmark, eight attacks, PESQ/STOI, fixed evaluation keys, or any paper table/figure."
+}

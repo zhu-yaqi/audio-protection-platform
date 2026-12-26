@@ -1,0 +1,177 @@
+{
+  "status": "INCOMPLETE",
+  "automated_dom_status": "PASS",
+  "visual_gate": "INCOMPLETE",
+  "scope": "W6 isolated CPU, LibriSpeech CC BY 4.0, real native Firefox WebDriver interactions",
+  "browser": {
+    "browserName": "firefox",
+    "browserVersion": "162.0",
+    "platformName": "linux",
+    "moz:headless": true,
+    "moz:geckodriverVersion": "0.37.1"
+  },
+  "duration_seconds": 68.0,
+  "points": [
+    {
+      "point": "login_page",
+      "automated_status": "PASS",
+      "visual_status": "INCOMPLETE",
+      "screenshot": "docs/images/w6-final/01_login_page.png",
+      "screenshot_sha256": "fab0032bcea0b2fc52bd024744c875b2123416f32cfbfd4e97aa2f6090745abc",
+      "elapsed_seconds": 9.23
+    },
+    {
+      "point": "admin_login_home",
+      "automated_status": "PASS",
+      "visual_status": "INCOMPLETE",
+      "screenshot": "docs/images/w6-final/02_admin_login_home.png",
+      "screenshot_sha256": "39d1a1920980c944ce2cf1af9ab35b4728f2d78949585db7331d40a475c3bc84",
+      "elapsed_seconds": 10.09
+    },
+    {
+      "point": "apc_sign",
+      "automated_status": "PASS",
+      "visual_status": "INCOMPLETE",
+      "screenshot": "docs/images/w6-final/03_apc_sign.png",
+      "screenshot_sha256": "fe56055576e8bb3279d602116e054cd276c95872cfe92f31e864c7a2287e5104",
+      "elapsed_seconds": 11.87
+    },
+    {
+      "point": "apc_valid_verify",
+      "automated_status": "PASS",
+      "visual_status": "INCOMPLETE",
+      "screenshot": "docs/images/w6-final/04_apc_valid_verify.png",
+      "screenshot_sha256": "2f18bb280821b5cba88ebd025b74074eae54800949df7481f969e4b0d0ad8377",
+      "elapsed_seconds": 12.82
+    },
+    {
+      "point": "apc_unsigned_verify",
+      "automated_status": "PASS",
+      "visual_status": "INCOMPLETE",
+      "screenshot": "docs/images/w6-final/05_apc_unsigned_verify.png",
+      "screenshot_sha256": "8cd66cb559905852bf07a6228a0c2786ec2dea14eded4865e79c766a07a1c7d2",
+      "elapsed_seconds": 14.46
+    },
+    {
+      "point": "official_encode",
+      "automated_status": "PASS",
+      "visual_status": "INCOMPLETE",
+      "screenshot": "docs/images/w6-final/06_official_encode.png",
+      "screenshot_sha256": "a73e2b9b89418e49a8ddb8ad7fb4bacb7c0c9639f0ce908a32bd12b1b2171a40",
+      "elapsed_seconds": 24.9
+    },
+    {
+      "point": "official_browser_download",
+      "automated_status": "PASS",
+      "visual_status": "INCOMPLETE",
+      "screenshot": "docs/images/w6-final/07_official_browser_download.png",
+      "screenshot_sha256": "040187db80968829d39ee5fdd3fa55931c2b4963d4aa6b7aa786f15ed24b08a6",
+      "elapsed_seconds": 30.62
+    },
+    {
+      "point": "official_decode",
+      "automated_status": "PASS",
+      "visual_status": "INCOMPLETE",
+      "screenshot": "docs/images/w6-final/08_official_decode.png",
+      "screenshot_sha256": "602b463c43b6470062faa679afb3da2f7b6785eccda3575037eadb8c77e4b70b",
+      "elapsed_seconds": 39.08
+    },
+    {
+      "point": "wavmark_cv_encode",
+      "automated_status": "PASS",
+      "visual_status": "INCOMPLETE",
+      "screenshot": "docs/images/w6-final/09_wavmark_cv_encode.png",
+      "screenshot_sha256": "a08dd72ecb092c8e2a09b8a5b330abb015322ec3390d3236f983e52181c7a0b6",
+      "elapsed_seconds": 51.31
+    },
+    {
+      "point": "wavmark_cv_browser_download",
+      "automated_status": "PASS",
+      "visual_status": "INCOMPLETE",
+      "screenshot": "docs/images/w6-final/10_wavmark_cv_browser_download.png",
+      "screenshot_sha256": "d5e15b9ae7914ee73e64dca5207828183a4f87723453dd2f520785abd16ef462",
+      "elapsed_seconds": 56.89
+    },
+    {
+      "point": "wavmark_cv_decode",
+      "automated_status": "PASS",
+      "visual_status": "INCOMPLETE",
+      "screenshot": "docs/images/w6-final/11_wavmark_cv_decode.png",
+      "screenshot_sha256": "b37e947a138520cf63cd08794e27dc007fe86efa8884fa7301b7680233c26321",
+      "elapsed_seconds": 64.2
+    },
+    {
+      "point": "cases",
+      "automated_status": "PASS",
+      "visual_status": "INCOMPLETE",
+      "screenshot": "docs/images/w6-final/12_cases.png",
+      "screenshot_sha256": "8f2849ac7574517e8c0ca427c626c349c4520129eaa1baf96ac8e32b1a1d552d",
+      "elapsed_seconds": 64.61
+    },
+    {
+      "point": "admin_logout",
+      "automated_status": "PASS",
+      "visual_status": "INCOMPLETE",
+      "screenshot": "docs/images/w6-final/13_admin_logout.png",
+      "screenshot_sha256": "53ba42b0ac0e061665837b309c81ffd73b3168b940f93e1fe7628464640406bd",
+      "elapsed_seconds": 65.08
+    },
+    {
+      "point": "teacher_login_home",
+      "automated_status": "PASS",
+      "visual_status": "INCOMPLETE",
+      "screenshot": "docs/images/w6-final/14_teacher_login_home.png",
+      "screenshot_sha256": "8aa02196ed03a624bb7fd3f297eae7c2e5885272d538f6b08079c715eee33f1d",
+      "elapsed_seconds": 65.93
+    },
+    {
+      "point": "teacher_cases",
+      "automated_status": "PASS",
+      "visual_status": "INCOMPLETE",
+      "screenshot": "docs/images/w6-final/15_teacher_cases.png",
+      "screenshot_sha256": "8aa02196ed03a624bb7fd3f297eae7c2e5885272d538f6b08079c715eee33f1d",
+      "elapsed_seconds": 66.39
+    },
+    {
+      "point": "teacher_final_logout",
+      "automated_status": "PASS",
+      "visual_status": "INCOMPLETE",
+      "screenshot": "docs/images/w6-final/16_teacher_final_logout.png",
+      "screenshot_sha256": "7c3987bc5eb81ab42864566a8c6d6ee72a6eb3989bc8de7444360bb0186f9bc3",
+      "elapsed_seconds": 66.84
+    }
+  ],
+  "downloads": [
+    {
+      "model": "official",
+      "saved_bytes": 256684,
+      "sha256": "79172245e26d78abb000b763947b1ca857b06e1eaabf0044a2b98afb896120c6",
+      "wav_header_valid": true,
+      "method": "native WebDriver element click; Firefox saved file"
+    },
+    {
+      "model": "wavmark_cv",
+      "saved_bytes": 256684,
+      "sha256": "1ebae243fbe73342ef7157d11273688fa5b5968d84975f917e2d3614d64155cb",
+      "wav_header_valid": true,
+      "method": "native WebDriver element click; Firefox saved file"
+    }
+  ],
+  "cleanup": {
+    "browser_session_delete_attempted": true,
+    "own_geckodriver_returncode": 0,
+    "clean_stop_returncode": 0,
+    "loopback8123_listening_after_cleanup": false
+  },
+  "console_logs_note": "This WebDriver harness does not expose console logs. DOM and captured states are evidence, not a visual PASS.",
+  "limits": [
+    "Screenshots captured but no image could be viewed: image backend omitted model image input; no visual acceptance claimed",
+    "One headless Firefox run only, no other browser/mobile/audio listening validation",
+    "Clean application matched release frontend/API/algorithm/audio; later attribution text and cases source hash update is metadata only",
+    "Host clock recorded 2026-12-25, session date 2026-12-20; timestamps not independently authenticated",
+    "Initial harness failures retained privately; final corrected native actions asserted fresh artifact/model identities"
+  ],
+  "prior_failures": [
+    "Wrong harness app URL, omitted selector argument, hidden Encode tab after Decode, and model-label assertions were corrected in private harness only; no product fixes"
+  ]
+}

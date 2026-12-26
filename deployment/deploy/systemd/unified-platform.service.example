@@ -1,0 +1,51 @@
+# Example systemd unit for the unified APC + WavMark gateway.
+# Install only after adapting paths, user, ECS sizing and secrets. Not installed automatically by the release scripts.
+[Unit]
+Description=Unified Audio Content Protection Platform (APC + WavMark)
+Documentation=file:/opt/audio-platform/deployment/README.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=audioplatform
+Group=audioplatform
+WorkingDirectory=/opt/audio-platform/deployment
+Environment=DEPLOYMENT_CONFIG=/opt/audio-platform/deployment/config/app.cloud.local.json
+Environment=TMPDIR=/opt/audio-platform/deployment/.runtime/tmp
+Environment=XDG_CACHE_HOME=/opt/audio-platform/deployment/.runtime/cache
+Environment=NUMBA_CACHE_DIR=/opt/audio-platform/deployment/.runtime/cache/numba
+Environment=TORCH_HOME=/opt/audio-platform/deployment/.runtime/cache/torch
+Environment=HF_HOME=/opt/audio-platform/deployment/.runtime/cache/huggingface
+Environment=DEPLOYMENT_WORKER_DEBUG=0
+Environment=CUDA_VISIBLE_DEVICES=
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=PYTHONUNBUFFERED=1
+Environment=OMP_NUM_THREADS=2
+Environment=MKL_NUM_THREADS=2
+Environment=OPENBLAS_NUM_THREADS=2
+Environment=NUMEXPR_NUM_THREADS=2
+ExecStart=/opt/audio-platform/deployment/.venv/bin/python -B /opt/audio-platform/deployment/scripts/cloud_run.py serve --config /opt/audio-platform/deployment/config/app.cloud.local.json
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=20
+UMask=0077
+
+# Baseline hardening; adjust MemoryMax/CPUQuota only after measuring the target ECS.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/opt/audio-platform/deployment/.runtime
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictRealtime=true
+LockPersonality=true
+MemoryHigh=4G
+MemoryMax=5G
+CPUQuota=400%
+TasksMax=128
+LimitFSIZE=268435456
+
+[Install]
+WantedBy=multi-user.target

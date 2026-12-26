@@ -1,0 +1,9 @@
+# Observed local metadata closure, 2026-12-20; not a wheel-hash lock.
+cffi==2.1.1
+cryptography==51.0.1
+numpy==2.4.6
+pycparser==3.12
+reedsolo==1.7.0
+scipy==1.17.1
+soundfile==0.14.0
+typing-extensions==4.16.0
