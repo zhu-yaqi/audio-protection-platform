@@ -113,9 +113,9 @@ bash scripts/setup_cpu.sh --offline --wheelhouse /path/to/w6-wheelhouse --port 8
 
 ## 4. 未验证项与边界
 
-- **非远程 GitHub 克隆验收**：用户已手动创建 Public 仓库 <https://github.com/zhu-yaqi/audio-protection-platform>；本工作区已完成发布目录本地首次 commit，但尚未执行 GitHub push，未执行真实远程 `git clone` 验收。W6.9 流程见 [w6_9_remote_clone_acceptance.md](w6_9_remote_clone_acceptance.md)，待用户首次 push 后执行。
+- **远程 GitHub 克隆验收**：W6.9 已于 2026-12-26 从 Public 仓库 <https://github.com/zhu-yaqi/audio-protection-platform> 的真实远程 commit `de79bd542ac3b44c3e9d319b64d36dc4b35a8523` clone 到全新目录，并完成精确 Python、权重、联网三套环境、`check_env.sh`、真实 HTTP smoke、Firefox GUI 与停止清理；结论 **PASS**，详见 [remote_clone_acceptance_report.md](remote_clone_acceptance_report.md) 与 [w69_remote_clone_acceptance.json](../results/deployment/w69_remote_clone_acceptance.json)。本页 W6.1 的离线隔离验收结果保持不变。
 - **华为云 ECS 状态**：用户已确认 ECS 购买与 SSH 登录，并提供了 2026-12-25 W4 在 ECS 上真实安装、SSH 隧道访问和算法运行结果；用户说明真实截图已在另一支持图像输入的 ChatGPT 对话中查看，但本工作区未收到截图文件，未独立视觉复核或归档。本报告未连接 ECS，未核验云端实际 checkpoint 哈希、CPU PyTorch 版本、W6 安装/功能运行、域名/备案/TLS、Nginx/systemd 或云端性能。W4 云端证据不能代表 W6 ECS 验收；详见 [cloud_w4_acceptance_report.md](cloud_w4_acceptance_report.md)。
-- 本轮 Firefox 原生 GUI DOM 16/16 PASS（68.0 秒）；两模型真实下载、teacher 和登出均执行。当前截图无法在模型接口显示，整体/视觉验收仍 INCOMPLETE，详见 `browser_acceptance_summary.json`。
+- W6.1 当时 Firefox 原生 GUI DOM 16/16 PASS（68.0 秒）；两模型真实下载、teacher 和登出均执行。W6.1 截图视觉 gate 保持 INCOMPLETE，详见 `browser_acceptance_summary.json`；W6.9 另从远程 clone 再次执行 GUI DOM 16/16 PASS 并抽样视觉查看 6 张截图，见 [remote_clone_acceptance_report.md](remote_clone_acceptance_report.md)。
 - W6.1 GUI 后 HTTP smoke 已复跑通过（38.185 s 与 34.468 s 两次）；APC 验证通过、两模型 BER 0.0%/Exact true、SNR/PESQ 见 2.4.1。它验证本地 API 回归，不证明视觉或云端部署。
 - 先前 `install_python.sh` 的完整 wrapper 下载测试以外部 180 秒预算中断；本轮另在全新用户态目录执行完整 wrapper 下载，两种网络路径的结果/耗时见本报告第 5 节。
 - 未测试 30 秒音频、低置信度/偏移搜索极端分支、并发排队/长稳/压测、移动端/其他浏览器、Windows/WSL2。
@@ -143,4 +143,4 @@ env -u HTTPS_PROXY -u HTTP_PROXY -u ALL_PROXY \
 
 ## 6. 结论
 
-此前 W6 隔离发布副本的权重校验、三套精确 Python 环境、初始化、HTTP smoke、重启/停止等证据仍成立；它们不是本轮全新 Python 下载或最终完整 GUI 验收的通过证据。本轮 Python 下载在直连隔离条件下通过，默认代理路径失败；修正私有验收脚本的隐藏页签/标签断言后，Firefox 原生 GUI DOM 16/16 PASS；整体视觉复核未完成，见 `results/deployment/browser_acceptance_summary.json`。
+此前 W6 隔离发布副本的权重校验、三套精确 Python 环境、初始化、HTTP smoke、重启/停止等证据仍成立；它们不是本轮全新 Python 下载或最终完整 GUI 验收的通过证据。本轮 Python 下载在直连隔离条件下通过，默认代理路径失败；修正私有验收脚本的隐藏页签/标签断言后，Firefox 原生 GUI DOM 16/16 PASS；整体视觉复核未完成，见 `results/deployment/browser_acceptance_summary.json`。后续 W6.9 已从真实远程 GitHub clone 在全新目录完成安装、`check_env.sh`、真实 HTTP smoke、Firefox GUI 与清理并 **PASS**，见 [remote_clone_acceptance_report.md](remote_clone_acceptance_report.md)；本页 W6.1 历史结果仍保持独立。

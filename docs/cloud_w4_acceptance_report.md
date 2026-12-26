@@ -165,4 +165,4 @@ W4 bundle 与 W6 发布版用于推理的代码与参数一致：
 - 当前工作区收到文件：**0 张**；用户说明真实截图已在另一支持图像输入的 ChatGPT 对话中查看，但本工作区未独立视觉复核，不宣称本工作区截图归档或视觉验收完成。
 - 如后续需要把截图纳入仓库作为补充证据，需先遮盖公网/内网 IP、实例 ID、云账号标识、登录来源 IP、密钥路径等，再放入工作区并更新摘要、README、审计和 `RELEASE_MANIFEST.csv`；不要求重新部署 ECS。
 - 仍需确认/补证（如课程后续要求）：CPU PyTorch 版本、systemd 未配置自动启动的查询记录、百度网盘分享实际下载可用性与授权；这些不影响已记录的 W4 结果，也不要求修改现有 W4 服务。
-- 不需要为版本号一致在 ECS 重新部署 W6；现有 W4 部署保持不动。W6.9 远程 GitHub clone 验收待首次 push 后执行。
+- 不需要为版本号一致在 ECS 重新部署 W6；现有 W4 部署保持不动。W6.9 远程 GitHub clone 验收已于 2026-12-26 通过，见 [remote_clone_acceptance_report.md](remote_clone_acceptance_report.md)。

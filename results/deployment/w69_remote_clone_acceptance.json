@@ -1,0 +1,366 @@
+{
+  "schema": "audio-protection-w69-remote-clone-acceptance-v1",
+  "recorded_date": "2026-12-26",
+  "status": "PASS",
+  "scope": "W6.9 real GitHub remote clone acceptance in a fresh independent directory on the lab Ubuntu CPU server; separate from W4 cloud evidence and W6.1 local release acceptance",
+  "github_repository": "https://github.com/zhu-yaqi/audio-protection-platform",
+  "clone": {
+    "url": "https://github.com/zhu-yaqi/audio-protection-platform.git",
+    "command": "git clone https://github.com/zhu-yaqi/audio-protection-platform.git audio-protection-platform",
+    "exit_code": 0,
+    "branch": "main",
+    "commit": "de79bd542ac3b44c3e9d319b64d36dc4b35a8523",
+    "commit_subject": "Prepare APC + WavMark course release (W6.3)",
+    "tags_observed": [],
+    "working_tree_clean": true,
+    "tracked_files": 214,
+    "symlinks": 0,
+    "manifest_verification": {
+      "schema_rows": 213,
+      "total_listed_bytes": 14514753,
+      "manifest_sha256": "db863711319a36245e1175b85a1772b72bb245f4d8a36a76bddff1c76b20e23a",
+      "missing_files": 0,
+      "size_mismatches": 0,
+      "sha256_mismatches": 0,
+      "extra_unlisted_files": 0,
+      "result": "PASS"
+    }
+  },
+  "environment": {
+    "source": "local lab acceptance machine; private absolute paths omitted from release evidence",
+    "os": "Ubuntu 22.04.5 LTS",
+    "kernel": "5.15.0-203-generic",
+    "arch": "x86_64",
+    "cpu_only": true,
+    "logical_cpus_visible": 112,
+    "git_version": "git version 2.34.1",
+    "uv_version": "uv 0.13.7 (x86_64-unknown-linux-gnu)",
+    "firefox_version": "Mozilla Firefox 162.0",
+    "geckodriver_version": "geckodriver 0.37.1"
+  },
+  "installation": {
+    "fresh_clone": true,
+    "reused_release_virtualenvs": false,
+    "python": {
+      "script": "bash scripts/install_python.sh",
+      "attempts": [
+        {
+          "network": "inherited proxy environment",
+          "result": "stalled_repeated_download",
+          "action": "terminated after about 10 minutes; not counted as success"
+        },
+        {
+          "network": "direct with HTTP/HTTPS/ALL proxy variables unset only for this command",
+          "exit_code": 0,
+          "elapsed_seconds": 13,
+          "exact_versions": {
+            "gateway_apc": "3.11.9",
+            "wavmark": "3.10.22"
+          },
+          "install_dir": ".pythons"
+        }
+      ]
+    },
+    "weights": {
+      "source": "local workspace copy of audio-protection-weights-v1.0.zip; not downloaded from Baidu Netdisk in this acceptance",
+      "input_note": "The value provided under 'expected SHA256' in the W6.9 request is the 40-hex remote commit ID de79bd542ac3b44c3e9d319b64d36dc4b35a8523, not a 64-hex file SHA256. The weight archive was verified against the README/manifest SHA256 0fabe3dc389dc020cad3711e2d7c0f005823a0a079c1dceb43992af2db920883.",
+      "archive_name": "audio-protection-weights-v1.0.zip",
+      "archive_bytes": 41359714,
+      "archive_sha256": "0fabe3dc389dc020cad3711e2d7c0f005823a0a079c1dceb43992af2db920883",
+      "install_command": "bash scripts/install_weights.sh <local-archive>",
+      "install_exit_code": 0,
+      "check_command": "bash scripts/install_weights.sh --check-installed",
+      "check_exit_code": 0,
+      "official_sha256": "7a3d873d115c2c644685fb4cf109bdb299718296b88c871d3cf1c8e4cbc13144",
+      "official_bytes": 10019039,
+      "wavmark_cv_sha256": "6619237d34f086bb6f36599b2c58559d9d79bc99e9752423f3c4e7b5513e0249",
+      "wavmark_cv_bytes": 34912130
+    },
+    "environment_setup": {
+      "mode": "online",
+      "offline_fallback_used": false,
+      "local_prebuilt_wheelhouse_used": false,
+      "attempts": [
+        {
+          "network": "default PyPI and PyTorch CPU index, proxy variables unset for command",
+          "observed": "about 0.1 MB/s while downloading llvmlite; partial download did not complete",
+          "result": "interrupted_by_acceptance_operator_due_to_slow_download; not counted as success"
+        },
+        {
+          "network": "documented mirrors; proxy variables unset for command",
+          "environment": {
+            "PIP_INDEX_URL": "https://pypi.tuna.tsinghua.edu.cn/simple",
+            "PYTORCH_CPU_FIND_LINKS": "https://mirrors.aliyun.com/pytorch-wheels/cpu/"
+          },
+          "command": "bash scripts/setup_cpu.sh --port 18765",
+          "exit_code": 0,
+          "elapsed_seconds": 175,
+          "wheelhouse_generated": {
+            "wheels": 68,
+            "size": "372M"
+          },
+          "virtualenvs_created": {
+            "deployment/.venv": "3.11.9",
+            "APC/.venv": "3.11.9",
+            "WavMark/.venv": "3.10.22"
+          }
+        }
+      ],
+      "pip_check": {
+        "deployment/.venv": "No broken requirements found.",
+        "APC/.venv": "No broken requirements found.",
+        "WavMark/.venv": "No broken requirements found."
+      },
+      "pytorch": {
+        "version": "2.5.1+cpu",
+        "cuda_available": false
+      },
+      "runtime_initialized": true,
+      "credentials_displayed_in_logs": false
+    },
+    "check_env": {
+      "command": "bash scripts/check_env.sh",
+      "exit_code": 0,
+      "elapsed_seconds": 5,
+      "status": "PASS",
+      "notes": [
+        "Exact Python 3.11.9 and 3.10.22 found",
+        "Both model weight SHA256 checks passed",
+        "Full environment validation passed",
+        "ffmpeg not installed: optional WARN; WAV/PCM16 path supported",
+        "system libsndfile present"
+      ]
+    }
+  },
+  "service": {
+    "port": 18765,
+    "bind_address": "127.0.0.1",
+    "start": {
+      "command": "bash scripts/start.sh",
+      "exit_code": 0,
+      "elapsed_seconds": 7,
+      "health_status": "ok",
+      "health_service": "unified-audio-content-protection"
+    },
+    "initial_stop": {
+      "command": "bash scripts/stop.sh",
+      "exit_code": 0,
+      "port_connection_result": 111
+    },
+    "http_smoke_test": {
+      "command": "bash scripts/smoke_test.sh",
+      "exit_code": 0,
+      "elapsed_seconds": 42.003,
+      "status": "pass",
+      "algorithm_roundtrip_status": "exact",
+      "checks": {
+        "public_and_protected_routes": "pass",
+        "admin_login_and_status": "pass",
+        "apc_sign_verify_and_failure": {
+          "status": "pass",
+          "sign_seconds": 0.494,
+          "verify_seconds": 0.409,
+          "unsigned_check_seconds": 1.162,
+          "signed_verified": true,
+          "unsigned_verified": false,
+          "unsigned_error_type": "SIGNATURE_INVALID"
+        },
+        "wavmark_official_and_cv_roundtrip": {
+          "status": "pass",
+          "official": {
+            "encode_seconds": 12.981,
+            "decode_seconds": 7.206,
+            "ber_percent": 0.0,
+            "exact_match": true,
+            "decode_status": "ok",
+            "watermark_detected": true,
+            "encoded_segments": 7,
+            "skipped_segments": 0,
+            "snr_db": 33.9458,
+            "pesq": 4.0079
+          },
+          "wavmark_cv": {
+            "encode_seconds": 10.829,
+            "decode_seconds": 8.472,
+            "ber_percent": 0.0,
+            "exact_match": true,
+            "decode_status": "ok",
+            "watermark_detected": true,
+            "encoded_segments": 6,
+            "skipped_segments": 1,
+            "snr_db": 26.6496,
+            "pesq": 2.3195
+          }
+        },
+        "cases_and_protected_assets": {
+          "status": "pass",
+          "case_sources": 22,
+          "case_image_bytes": 128502,
+          "sample_audio_bytes": 256684
+        },
+        "teacher_role_and_logout": {
+          "status": "pass",
+          "role": "teacher",
+          "artifact_after_logout": 401
+        }
+      }
+    },
+    "final_state": {
+      "managed_gateway_running": false,
+      "port_18765_listening": false
+    }
+  },
+  "browser_gui": {
+    "harness": "reused W6.1 final raw W3C WebDriver harness in a temporary copy outside the release tree; only loopback port adapted from 8123 to 18765",
+    "browser": {
+      "name": "firefox",
+      "version": "162.0",
+      "headless": true,
+      "geckodriver_version": "0.37.1",
+      "window": "1440x1000"
+    },
+    "automated_dom_status": "PASS",
+    "automated_dom_points_passed": 16,
+    "automated_dom_points_total": 16,
+    "harness_report_status": "INCOMPLETE",
+    "harness_visual_gate": "INCOMPLETE",
+    "harness_visual_reason": "Harness records screenshots as evidence and does not visually inspect every screenshot; W6.1 historical summary is preserved unchanged",
+    "shell_exit_code": 0,
+    "shell_elapsed_seconds": 84,
+    "harness_duration_seconds": 83.32,
+    "points": [
+      "login_page",
+      "admin_login_home",
+      "apc_sign",
+      "apc_valid_verify",
+      "apc_unsigned_verify",
+      "official_encode",
+      "official_browser_download",
+      "official_decode",
+      "wavmark_cv_encode",
+      "wavmark_cv_browser_download",
+      "wavmark_cv_decode",
+      "cases",
+      "admin_logout",
+      "teacher_login_home",
+      "teacher_cases",
+      "teacher_final_logout"
+    ],
+    "core_metrics": {
+      "apc": {
+        "sign_seconds": 0.408,
+        "valid_verify_seconds": 0.318,
+        "unsigned_verify_seconds": 1.07,
+        "signed_verified": true,
+        "unsigned_verified": false,
+        "unsigned_error_type": "SIGNATURE_INVALID"
+      },
+      "official": {
+        "encode_seconds": 13.38,
+        "decode_seconds": 8.66,
+        "ber_percent": 0.0,
+        "exact_rate_percent": 100.0,
+        "snr_db": 33.95,
+        "pesq": 4.008,
+        "encoded_segments": 7,
+        "skipped_segments": 0
+      },
+      "wavmark_cv": {
+        "encode_seconds": 10.95,
+        "decode_seconds": 8.79,
+        "ber_percent": 0.0,
+        "exact_rate_percent": 100.0,
+        "snr_db": 26.65,
+        "pesq": 2.32,
+        "encoded_segments": 6,
+        "skipped_segments": 1
+      }
+    },
+    "browser_downloads": [
+      {
+        "model": "official",
+        "method": "native WebDriver element click; Firefox saved file",
+        "saved_bytes": 256684,
+        "sha256": "79172245e26d78abb000b763947b1ca857b06e1eaabf0044a2b98afb896120c6",
+        "wav_header_valid": true
+      },
+      {
+        "model": "wavmark_cv",
+        "method": "native WebDriver element click; Firefox saved file",
+        "saved_bytes": 256684,
+        "sha256": "1ebae243fbe73342ef7157d11273688fa5b5968d84975f917e2d3614d64155cb",
+        "wav_header_valid": true
+      }
+    ],
+    "screenshots_captured": 50,
+    "selected_visual_review": {
+      "performed": true,
+      "count": 6,
+      "scope": "selected key screenshots only; not a full visual gate for all 50 captured screenshots",
+      "result": "selected screenshots rendered normally with expected status, metrics, controls and case content; no obvious layout failure observed",
+      "items": [
+        {
+          "label": "admin login home",
+          "sha256": "39d1a1920980c944ce2cf1af9ab35b4728f2d78949585db7331d40a475c3bc84"
+        },
+        {
+          "label": "wavmark_cv encode form",
+          "sha256": "2fa84e3b2f4423db4a2437140ecdd023c7c0277c731f98c4881f15290561c574"
+        },
+        {
+          "label": "apc sign result",
+          "sha256": "23475c19b645310736408b1da9c45b5f67517c805c485c9cd384b0b7d3e574e4"
+        },
+        {
+          "label": "official encode result",
+          "sha256": "9c76e33bd356a60843ff8266ae5a37edb635bdf96c81ba4d6b308a0ec8c8658f"
+        },
+        {
+          "label": "wavmark_cv decode result",
+          "sha256": "84246825d97d0c6dbd6d6d198b36521de46ce1b88d7cfd000c107a1668424367"
+        },
+        {
+          "label": "cases page",
+          "sha256": "58c36cb5a105fed4317236d8d5e58542ea5f097e1b5a42dc242de91efd9ad85f"
+        }
+      ]
+    },
+    "cleanup": {
+      "harness_started_service": true,
+      "harness_stopped_service": true,
+      "stop_exit_code": 0,
+      "loopback_18765_listening_after_cleanup": false,
+      "browser_session_delete_attempted": true,
+      "geckodriver_returncode": 0,
+      "residual_acceptance_processes_or_listeners_found": false
+    }
+  },
+  "netdisk_verification": {
+    "performed": false,
+    "status": "not_verified",
+    "detail": "Acceptance used the local workspace copy of audio-protection-weights-v1.0.zip with the expected SHA256. No Baidu Netdisk sign-in, download, availability or redistribution-authorization verification was performed by the agent."
+  },
+  "offline_install": {
+    "performed": false,
+    "reason": "Online install succeeded in W6.9; local prebuilt wheelhouse was not used. W6.1 offline evidence remains separate and unchanged."
+  },
+  "ecs_deployment": {
+    "performed": false,
+    "detail": "W6 release was not deployed to Huawei Cloud ECS; existing W4 ECS state was not connected or modified."
+  },
+  "boundaries": [
+    "Baidu Netdisk availability, downloaded file SHA256 and redistribution authorization remain user-confirmed items.",
+    "Default inherited proxy Python download stalled and default PyPI direct wheel download was very slow; successful W6.9 online path used direct Python download with proxy vars unset for the command and the documented domestic mirrors for wheels.",
+    "Offline install path was not rerun in W6.9; it is covered separately by historical W6.1 offline evidence.",
+    "W6 is not deployed to ECS; W4 cloud evidence is separate and unchanged.",
+    "GUI functional checks passed via real Firefox WebDriver; selected six key screenshots were visually inspected, not all 50 captured screenshots.",
+    "No 30-second audio, concurrency, long-duration stability, Windows/WSL2, Chrome/Edge/Safari or mobile validation was performed.",
+    "ffmpeg is absent on the acceptance host; WAV/PCM16 path was validated and compressed-codec coverage is not claimed.",
+    "CPU timings depend on shared lab machine load and are single-run observations, not performance guarantees."
+  ],
+  "evidence": {
+    "release_report": "docs/remote_clone_acceptance_report.md",
+    "release_json": "results/deployment/w69_remote_clone_acceptance.json",
+    "raw_private_acceptance_directory": "kept outside the release repository and not committed; contains private runtime credentials, fresh venvs and raw GUI logs/screenshots"
+  }
+}

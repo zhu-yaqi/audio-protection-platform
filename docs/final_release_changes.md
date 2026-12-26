@@ -1,6 +1,39 @@
-# 本轮发布文件变更清单（W6.1 / W6.2 / W6.3）
+# 本轮发布文件变更清单（W6.1 / W6.2 / W6.3 / W6.9）
 
-本文件保留 W6.1/W6.2 的变更记录，并追加 W6.3 相对 W6.2 清单的变更；原有文件无删除。本文件由最终 `RELEASE_MANIFEST.csv` 一并列入（不包含清单自身）。
+本文件保留 W6.1/W6.2/W6.3 的变更记录，并追加 W6.9 相对 W6.3 清单的变更；原有文件无删除。本文件由最终 `RELEASE_MANIFEST.csv` 一并列入（不包含清单自身）。
+
+## W6.9 相对 W6.3 清单的变化
+
+### 修改文件（13）
+
+- `README.md`（同步 W6.9 远程 clone 验收 PASS 状态、记录 commit 待推送与边界）
+- `docs/clean_install_test_report.md`（更新远程 GitHub 验收状态，保留 W6.1 历史记录）
+- `docs/cloud_deployment.md`（W6.9 已通过，W6 仍未部署 ECS）
+- `docs/cloud_w4_acceptance_report.md`（W6.9 验收状态；W4/W6 记录继续分开）
+- `docs/final_release_audit.md`（新增 W6.9 验收与最终静态检查）
+- `docs/final_release_changes.md`（本文件）
+- `docs/github_publish_guide.md`（首次 push 已完成，改为推送 W6.9 记录 commit 的指南）
+- `docs/manual_todo.md`（更新剩余待办）
+- `docs/public_release_audit.md`（W6.9 验收记录加入公开分类）
+- `docs/submission_audit.md`（评分对应表与证据更新）
+- `docs/user_remaining_actions.md`（剩余操作收敛到推送验收记录、网盘确认与课程提交）
+- `docs/w6_9_remote_clone_acceptance.md`（流程转为执行记录并标注 PASS）
+- `results/deployment/cloud_w4_acceptance_summary.json`（仅更新 W6.9 状态说明，W4 云端证据数值不变）
+
+### 新增文件（2）
+
+- `docs/remote_clone_acceptance_report.md`
+- `results/deployment/w69_remote_clone_acceptance.json`
+
+### W6.9 验证摘要
+
+- 从真实 GitHub 远程仓库 clone commit `de79bd542ac3b44c3e9d319b64d36dc4b35a8523`，214 个跟踪文件，清单 213 条全部通过，工作树干净，无 tag。
+- 全新目录完成精确 Python 3.11.9/3.10.22 安装（直连 13 秒）、本地同哈希权重安装（SHA `0fabe3dc…920883`）、联网镜像环境构建 175 秒（68 wheel）、三套 venv 与 `pip check`、CPU PyTorch 与模型哈希校验、`check_env.sh` PASS。
+- 真实 HTTP smoke 42.003 秒通过：APC 成功/失败分支、Official/CV BER 0.0%/Exact true、SNR/PESQ、案例、teacher、登出 401 均通过；`stop.sh` 后无监听。
+- 真实 Firefox GUI DOM 16/16 PASS（83.32 秒、50 张截图、两个 256,684 bytes 下载），抽样视觉查看 6 张截图正常；W6.1 历史视觉 gate 保持 INCOMPLETE。
+- 未联网验证百度网盘下载/授权；未重跑离线安装；未连接 ECS、未 push、未修改算法/权重/阈值/历史结果；`RELEASE_MANIFEST.csv` 重新生成。
+
+---
 
 ## W6.3 相对 W6.2 清单的变化
 

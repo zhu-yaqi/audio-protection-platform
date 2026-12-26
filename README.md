@@ -5,7 +5,7 @@
 - **APC**：Asymmetric Phase Coding 音频水印，使用官方 `apcaw` Python 实现完成签名与验证。
 - **WavMark**：神经网络音频水印，支持 Official WavMark 与课程自训的 WavMark-CV Final（step 69350）两个模型。
 
-本机 Ubuntu 22.04 x86_64 CPU 安装与 API 验收已完成。用户已提供 2026-12-25 华为云 ECS 上 **W4 版本**真实安装、SSH 隧道访问与算法运行结果的文字/截图记录；用户说明真实截图已在另一个支持图像输入的 ChatGPT 对话中提供并查看，但本工作区尚未收到截图文件，因此未独立视觉复核或归档。**W6 发布版仍只在本机隔离环境验收，尚未部署到 ECS**，W6.9 远程 GitHub clone 验收尚未执行。云端状态、W4 实际结果及 W4/W6 差异见 [docs/cloud_deployment.md](docs/cloud_deployment.md)、[docs/cloud_w4_acceptance_report.md](docs/cloud_w4_acceptance_report.md) 和 [docs/cloud_evidence_collection_guide.md](docs/cloud_evidence_collection_guide.md)。
+本机 Ubuntu 22.04 x86_64 CPU 安装与 API 验收已完成。用户已提供 2026-12-25 华为云 ECS 上 **W4 版本**真实安装、SSH 隧道访问与算法运行结果的文字/截图记录；用户说明真实截图已在另一个支持图像输入的 ChatGPT 对话中提供并查看，但本工作区尚未收到截图文件，因此未独立视觉复核或归档。**W6.9 真实远程 GitHub clone 验收已于 2026-12-26 通过**（见 [docs/remote_clone_acceptance_report.md](docs/remote_clone_acceptance_report.md)）；**W6 发布版仍只在本机隔离环境验收，尚未部署到 ECS**。云端状态、W4 实际结果及 W4/W6 差异见 [docs/cloud_deployment.md](docs/cloud_deployment.md)、[docs/cloud_w4_acceptance_report.md](docs/cloud_w4_acceptance_report.md) 和 [docs/cloud_evidence_collection_guide.md](docs/cloud_evidence_collection_guide.md)。
 
 ## 助教快速开始（先看这里）
 
@@ -31,7 +31,7 @@ bash scripts/check_env.sh
 bash scripts/start.sh
 ```
 
-> 仓库地址：<https://github.com/zhu-yaqi/audio-protection-platform>（Public）。当前发布目录已完成本地首次提交，尚需用户手动执行首次 push；push 完成后再执行 W6.9 远程 clone 验收。
+> 仓库地址：<https://github.com/zhu-yaqi/audio-protection-platform>（Public）。W6.3 首次 push 与 W6.9 真实远程 clone 验收已完成（2026-12-26，验收 commit `de79bd542ac3b44c3e9d319b64d36dc4b35a8523`）；W6.9 只追加验收报告/文档与清单，该记录 commit 需用户后续 push。W6.9 使用文档列出的国内镜像完成联网环境安装；详见验收报告。
 
 3. 在另一个终端运行真实 HTTP smoke test：
 
@@ -160,7 +160,7 @@ bash scripts/setup_cpu.sh --offline --wheelhouse /path/to/wheelhouse
 
 ## 3. 从 git clone 开始的安装命令
 
-> 仓库地址：<https://github.com/zhu-yaqi/audio-protection-platform>（Public）。以下命令在首次 push 完成后可直接从远程仓库执行；当前尚未推送，W6.9 远程 clone 验收未执行。
+> 仓库地址：<https://github.com/zhu-yaqi/audio-protection-platform>（Public）。以下命令已由 2026-12-26 W6.9 真实远程 clone 验收实际执行通过；详见 [docs/remote_clone_acceptance_report.md](docs/remote_clone_acceptance_report.md)。
 
 ```bash
 git clone https://github.com/zhu-yaqi/audio-protection-platform.git audio-protection-platform
@@ -274,7 +274,7 @@ bash scripts/stop.sh
 - **安全与资源**：multipart 解析前鉴权与总字节数/时间限制；APC 单文件 12 MiB、WavMark 20 MiB，最长 30 秒；并发各 1，排队/超时保护；结果 TTL 1 小时；请求目录 UUID 白名单；日志不输出密码、私钥、完整消息或原始音频。
 - **案例展示**：只读展示 APC/WavMark 真实聚合实验结果、8 张本地产图与来源 SHA256，不展示未运行实验。
 - **部署工具**：`scripts/setup_cpu.sh` 统一完成精确 CPython、离线 wheelhouse、三套独立 venv、配置生成、严格校验与安全初始化；`start.sh` / `stop.sh` / `status.sh` / `smoke_test.sh` 提供助教入口。
-- **云端部署与准备**：`tunnel` 与 `website` 两种配置模板、systemd 与 Nginx 模板、离线 Python-version 锁与启动校验；用户已提供 W4 在华为云 ECS 上真实安装、SSH 隧道访问与算法运行结果（用户说明截图已在另一图像输入 ChatGPT 查看，本工作区未收到文件、未独立视觉复核）；W6 发布版仅在本机隔离验收，未在 ECS 部署，W6.9 未执行。
+- **云端部署与准备**：`tunnel` 与 `website` 两种配置模板、systemd 与 Nginx 模板、离线 Python-version 锁与启动校验；用户已提供 W4 在华为云 ECS 上真实安装、SSH 隧道访问与算法运行结果（用户说明截图已在另一图像输入 ChatGPT 查看，本工作区未收到文件、未独立视觉复核）；W6 发布版仅在本机隔离验收（含 W6.9 远程 clone 通过），未在 ECS 部署。
 
 ## 10. 系统架构
 
@@ -473,7 +473,7 @@ curl -sS -b /tmp/apc.cookie \
 - 端到端测试依赖 CPU 算力；当前未验证 Chrome/Edge/Safari、移动端、WSL2、Windows 原生、真实云并发/性能。
 - 发布包不含训练数据、完整历史结果、原始演示录音、论文 PDF 或训练日志；只含精选举证和可公开再分发音频。
 - WavMark-CV 权重无单独第三方许可文件；公开再分发授权需课程负责人确认。
-- 本发布没有执行 GitHub push，也未连接或修改 ECS；GitHub Public 仓库由用户手动创建，当前发布目录已完成本地首次提交。权重网盘分享由用户手动创建并提供，助手未上传、未联网验证分享内容或授权。W4 云端截图尚未收到工作区（用户说明已在另一图像输入 ChatGPT 中查看），W6.9 远程 clone 验收未执行。
+- 本 Agent 没有执行 GitHub push，也未连接或修改 ECS；GitHub Public 仓库由用户手动创建，W6.3 首次 push 与 2026-12-26 W6.9 真实远程 clone 验收已完成，W6.9 验收记录 commit 需用户后续 push。权重网盘分享由用户手动创建并提供，助手未上传、未联网验证分享内容或授权；W6.9 权重安装使用工作区本地同哈希副本。W4 云端截图尚未收到工作区（用户说明已在另一图像输入 ChatGPT 中查看），W6 仍未在 ECS 部署。
 
 ## 20. 真实贡献说明
 

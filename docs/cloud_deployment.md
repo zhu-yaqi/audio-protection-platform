@@ -18,7 +18,7 @@
 
 **访问方式与未采用/未核实项：**当前通过 SSH 本地端口转发访问，不是公开域名网站。课程老师明确说明本次课程验收不要求处理备案，当前未办理备案；域名、TLS、公开 HTTP 访问未采用；Nginx 状态未核实；systemd 查询仅显示 `ces-uniagent.service`（华为云监控 Agent），未发现匹配的应用服务，因此不得宣称已配置应用开机自启动。
 
-**W4/W6 区分：**W4 已在 ECS 实际运行；W6 发布版仍只在本机 Ubuntu 22.04 CPU 隔离环境验收，**尚未部署到 ECS**，W6.9 远程 GitHub clone 验收尚未执行。W4 云端单次结果不能替代 W6 本机验收或远程 clone 验收；W6.1 本机结果保持不变。W4 与 W6 的演示音频不同（W4 bundle 为 CC0 合成音，W6 为 LibriSpeech CC BY 4.0 衍生音），而 WavMark worker、权重配置、阈值、长音频协议和 PESQ 实现一致；云端 CV 失败原因与未确定项见 [cloud_w4_acceptance_report.md](cloud_w4_acceptance_report.md)。**不需要为了版本号一致在 ECS 重新部署 W6，也不要修改现有 W4 服务。**
+**W4/W6 区分：**W4 已在 ECS 实际运行；W6 发布版仍只在本机 Ubuntu 22.04 CPU 隔离环境验收（含 W6.9 于 2026-12-26 从真实 GitHub 远程 clone 验收通过，见 [remote_clone_acceptance_report.md](remote_clone_acceptance_report.md)），**尚未部署到 ECS**。W4 云端单次结果不能替代 W6 本机验收或远程 clone 验收；W6.1 本机结果保持不变。W4 与 W6 的演示音频不同（W4 bundle 为 CC0 合成音，W6 为 LibriSpeech CC BY 4.0 衍生音），而 WavMark worker、权重配置、阈值、长音频协议和 PESQ 实现一致；云端 CV 失败原因与未确定项见 [cloud_w4_acceptance_report.md](cloud_w4_acceptance_report.md)。**不需要为了版本号一致在 ECS 重新部署 W6，也不要修改现有 W4 服务。**
 
 已验证的本机路径：
 
@@ -35,7 +35,7 @@ W4 已实际部署运行，不需要重新部署；W6 不要求上云。以下�
 2. 如有 CPU PyTorch 版本截图（如 `12_cpu_torch.png`）或 `13_service_status.png`，可补充确认；没有也不影响已记录的 W4 结果。
 3. 用户自行确认权重网盘分享可下载、文件 SHA256 与 README 一致以及再分发授权；助手不代替用户登录账号下载或上传。
 4. 如需补采只读状态，按 [cloud_evidence_collection_guide.md](cloud_evidence_collection_guide.md) 的初学者版步骤，区分 Windows 本地 PowerShell、实验室 Ubuntu 终端、ECS SSH 终端和网页控制台，以及 root/普通服务用户。采集时不得安装、重启、改配置、开放端口或上传文件；指南不要求运行 smoke 或重新部署。
-5. 不安排 W6 在 ECS 重部署；W6 仅本地隔离验收，W4 云端证据保持原样，不得用本机 W6.1 结果或 W4 云端结果互相代替。
+5. 不安排 W6 在 ECS 重部署；W6 仅本地隔离验收（含 W6.9 远程 clone 通过），W4 云端证据保持原样，不得用本机 W6.1/W6.9 结果或 W4 云端结果互相代替。
 
 域名/备案/TLS、Nginx 与 systemd 必须按实际方式记录为“已验证”“未采用”或“未核实”，不得从模板文件存在推断实际部署。不得将密码、私钥、Token、Session Secret 或完整私有配置放进证据包。
 

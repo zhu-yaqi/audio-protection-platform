@@ -298,7 +298,7 @@
     "Cloud runtime checkpoint SHA256 not independently recomputed",
     "Domain/TLS/Nginx/public HTTP not used/verified; ICP not processed per course teacher",
     "Application systemd autostart not configured/verified; only ces-uniagent.service observed",
-    "W6 release not deployed to ECS; W6.9 remote GitHub clone acceptance not executed",
+    "W6 release not deployed to ECS; W6.9 remote GitHub clone acceptance passed separately on 2026-12-26 (see w69_remote_clone_acceptance.json)",
     "Single-run cloud observation, not statistical performance comparison"
   ]
 }
