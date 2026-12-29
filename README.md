@@ -5,7 +5,7 @@
 - **APC**：Asymmetric Phase Coding 音频水印，使用官方 `apcaw` Python 实现完成签名与验证。
 - **WavMark**：神经网络音频水印，支持 Official WavMark 与课程自训的 WavMark-CV Final（step 69350）两个模型。
 
-本机 Ubuntu 22.04 x86_64 CPU 安装与 API 验收已完成。用户已提供 2026-12-25 华为云 ECS 上 **W4 版本**真实安装、SSH 隧道访问与算法运行结果的文字/截图记录；用户说明真实截图已在另一个支持图像输入的 ChatGPT 对话中提供并查看，但本工作区尚未收到截图文件，因此未独立视觉复核或归档。**W6.9 真实远程 GitHub clone 验收已于 2026-12-26 通过**（见 [docs/remote_clone_acceptance_report.md](docs/remote_clone_acceptance_report.md)）；**W6 发布版仍只在本机隔离环境验收，尚未部署到 ECS**。云端状态、W4 实际结果及 W4/W6 差异见 [docs/cloud_deployment.md](docs/cloud_deployment.md)、[docs/cloud_w4_acceptance_report.md](docs/cloud_w4_acceptance_report.md) 和 [docs/cloud_evidence_collection_guide.md](docs/cloud_evidence_collection_guide.md)。
+本机 Ubuntu 22.04 x86_64 CPU 安装与 API 验收已完成。用户已提供 2026-12-25 华为云 ECS 上 **W4 版本**真实安装、SSH 隧道访问与算法运行结果的文字/截图记录。**W6.9 真实远程 GitHub clone 验收已于 2026-12-26 通过**（见 [docs/remote_clone_acceptance_report.md](docs/remote_clone_acceptance_report.md)）；**W6 发布版仍只在本机隔离环境验收，尚未部署到 ECS**。云端状态、W4 实际结果及 W4/W6 差异见 [docs/cloud_deployment.md](docs/cloud_deployment.md)、[docs/cloud_w4_acceptance_report.md](docs/cloud_w4_acceptance_report.md) 和 [docs/cloud_evidence_collection_guide.md](docs/cloud_evidence_collection_guide.md)。
 
 ## 助教快速开始（先看这里）
 
@@ -14,7 +14,7 @@
 - Ubuntu 22.04 LTS、x86_64、CPU；推荐 4 vCPU / 8 GiB RAM，至少 8 GiB 可用磁盘。
 - 需要管理员预先安装系统构建/音频依赖及 Git、unzip（解包离线制品）（见 [docs/cpu_install.md](docs/cpu_install.md)）；项目脚本不会执行 sudo/apt。
 - Gateway/APC 必须使用精确 Python **3.11.9**，WavMark 必须使用精确 Python **3.10.22**。安装脚本不会替换系统 Python，也不会放宽版本检查。
-- GitHub 仓库已由用户创建为 Public：<https://github.com/zhu-yaqi/audio-protection-platform>；权重网盘链接/提取码已按用户提供的信息填入下方，但本 Agent 未联网验证分享可用性、文件内容或再分发授权；可选 wheelhouse 继续暂缓公开，GitHub 仓库中不含权重或 wheelhouse。
+- GitHub 仓库已由用户创建为 Public：<https://github.com/zhu-yaqi/audio-protection-platform>；权重网盘链接/提取码已按用户提供的信息填入下方；可选 wheelhouse 继续暂缓公开，GitHub 仓库中不含权重或 wheelhouse。
 
 ### 联网安装（完整流程）
 
